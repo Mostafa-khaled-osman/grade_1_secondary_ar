@@ -1,0 +1,3100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>الدليل الدراسي التفاعلي — تكنولوجيا المعلومات والاتصالات (الصف الأول الثانوي · الترم الأول)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --btn-secondary-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-bg: #e7eff2;
+      --tertiary: #785008;
+      --gold-tag-bg: #f5e6c4;
+      --error: #b42318;
+      --error-bg: #fceae8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-bg: #e6f2ec;
+      --warning: #d99000;
+      --warning-bg: #fcf3db;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Arabic first per RTL typography rules) */
+      --font-headline: 'Noto Naskh Arabic', serif;
+      --font-body: 'IBM Plex Sans Arabic', sans-serif;
+      --font-label: 'IBM Plex Sans Arabic', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: 0;
+      --label-tracking: 0;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.375rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus ring */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(250px, 290px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Masthead */
+    .hero-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-md);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-start {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+      line-height: 1.5;
+    }
+
+    .scope-notice {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .scope-notice p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .scope-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--gold-tag-bg);
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-chip--slate {
+      background: var(--secondary-bg);
+      color: var(--secondary);
+    }
+
+    /* Sticky Sidebar Index */
+    aside.toc-aside {
+      position: sticky;
+      top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .toc-title {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .toc-unit-group {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+    .toc-unit-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      padding: var(--space-xs) 0;
+    }
+    .toc-unit-link:hover { color: var(--secondary); }
+    .toc-lessons {
+      list-style: none;
+      margin: var(--space-xs) 0 0;
+      padding: 0 var(--space-sm) 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .toc-lesson-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      padding: 3px var(--space-xs);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-lesson-link:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .toc-check {
+      color: var(--positive);
+      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    /* Mobile quick nav strip */
+    .mobile-jump-bar {
+      display: none;
+      gap: var(--space-xs);
+      overflow-x: auto;
+      padding: var(--space-sm) var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .mobile-jump-chip {
+      flex: 0 0 auto;
+      text-decoration: none;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      color: var(--on-surface);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Main Content Column */
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    /* Progress Overview Card */
+    .progress-dashboard {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card--tinted {
+      background: var(--surface-container);
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .figure-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--btn-secondary-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-accent {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .btn-accent:hover {
+      background: var(--primary);
+    }
+    .btn-done {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--btn-secondary-border);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn-done[aria-pressed="true"] {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .btn-danger-ghost {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+    .btn-danger-ghost[data-armed="true"] {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Unit Sections */
+    .unit-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+    .unit-header-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .unit-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .unit-lead {
+      font-size: 1rem;
+      color: var(--secondary);
+      font-weight: 600;
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Lesson Cards */
+    .lesson-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      scroll-margin-top: var(--space-lg);
+    }
+    .lesson-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .lesson-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 2px var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .lesson-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .prose-block {
+      max-width: 68ch;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .prose-block p { margin: 0; }
+    .prose-block ul, .prose-block ol {
+      margin: 0;
+      padding-inline-start: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .aside-box h4 {
+      margin: 0 0 var(--space-xs);
+      font-size: 0.95rem;
+      color: var(--secondary);
+    }
+    .aside-box p {
+      margin: 0;
+      font-size: 0.9375rem;
+    }
+
+    /* Card Grid inside lessons */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .concept-tile {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .concept-tile h4 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .concept-tile p {
+      margin: 0;
+      font-size: 0.925rem;
+      color: var(--on-surface);
+    }
+    .concept-example {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-xs);
+      margin-top: auto;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      text-align: right;
+    }
+    table.data-table th {
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    table.data-table td {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+    .mono-cell {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: left;
+    }
+
+    /* Interactive Labs */
+    .lab-panel {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-top: 2px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .lab-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 140px;
+      flex: 1 1 180px;
+    }
+    .field-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .field-input, .field-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .field-input-ltr {
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-mono);
+    }
+
+    /* Bit flipper grid */
+    .bit-strip {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: var(--space-xs);
+      direction: ltr;
+    }
+    .bit-btn {
+      min-height: 58px;
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .bit-btn[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .bit-digit {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .bit-weight {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      opacity: 0.85;
+    }
+
+    .readout-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .readout-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .readout-box .k {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .readout-box .v {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      direction: ltr;
+      unicode-bidi: isolate;
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    /* ASCII byte badges */
+    .ascii-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      direction: ltr;
+    }
+    .ascii-token {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 72px;
+      font-family: var(--font-mono);
+    }
+    .ascii-char { font-size: 1.1rem; font-weight: 700; color: var(--secondary); }
+    .ascii-hex { font-size: 0.78rem; color: var(--tertiary); font-weight: 600; }
+    .ascii-bin { font-size: 0.7rem; color: var(--on-surface-variant); }
+
+    /* Interactive Schematics (SVG) */
+    .svg-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .arch-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .arch-node:hover rect {
+      stroke: var(--secondary);
+      stroke-width: 2.5;
+    }
+    .arch-node.is-active rect {
+      fill: var(--secondary);
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+    .arch-node.is-active text {
+      fill: var(--on-primary);
+    }
+
+    /* Collapsible details */
+    details.inline-details {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.inline-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--secondary);
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    details.inline-details[open] summary {
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Checkpoints / Quizzes */
+    .quiz-box {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .quiz-q {
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-q:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .quiz-q-text {
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 44px;
+      text-align: right;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.925rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover {
+      background: var(--surface-container);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .quiz-feedback {
+      font-size: 0.9rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-inline-start: 4px solid var(--positive);
+    }
+    .quiz-feedback.bad {
+      background: var(--error-bg);
+      color: var(--error);
+      border-inline-start: 4px solid var(--error);
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Container queries for lab inner grids */
+    @container (max-width: 520px) {
+      .bit-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    /* Responsive mobile layout */
+    @media (max-width: 900px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+      aside.toc-aside { display: none; }
+      .mobile-jump-bar { display: flex; }
+    }
+    @media (max-width: 640px) {
+      .hero-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-sm);
+      }
+      .page-grid {
+        padding: var(--space-md);
+      }
+      .scope-notice {
+        grid-template-columns: 1fr;
+      }
+      .lesson-card, .quiz-box, .lab-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-shell">
+    <div class="dossier-bar">
+      <div class="dossier-bar-start">
+        <span class="dossier-pill">
+          <i data-lucide="book-open" style="width:14px;height:14px;" aria-hidden="true"></i>
+          دليل المذاكرة المنهجي
+        </span>
+        <span class="dossier-meta">مادة البرمجة والذكاء الاصطناعي · تكنولوجيا المعلومات والاتصالات</span>
+      </div>
+      <span class="dossier-meta">الصف الأول الثانوي · الفصل الدراسي الأول (<bdi dir="ltr">2025 – 2026</bdi>)</span>
+    </div>
+
+    <h1 class="title">مقرر الترم الأول الكامل في تكنولوجيا المعلومات والاتصالات</h1>
+    <p class="standfirst">
+      مرجع دراسي تفاعلي مُنقّح يشمل الوحدات والدروس المقررة فعلياً للفصل الدراسي الأول فقط، مع مختبرات محاكاة رقمية وتدريبات الكتاب المدرسي لترسيخ المفاهيم خطوة بخطوة.
+    </p>
+
+    <div class="scope-notice">
+      <p>
+        <strong>نطاق المنهج الفعلي المشمول:</strong> الوحدة الأولى (الدرسان 1، 2)، الوحدة الثانية (الدروس 1، 2، 3)، الوحدة الثالثة (الدروس 1، 2، 3 فقط)، الوحدة السادسة (الدروس 2، 3، 4، 5، 6، 8، 10 فقط)، والوحدة السابعة (الدروس 1، 2، 3). تم استبعاد جميع الأجزاء الملغية ومقرر الفصل الدراسي الثاني بالكامل.
+      </p>
+      <div class="scope-badges">
+        <span class="tag-chip">5 وحدات مقررة</span>
+        <span class="tag-chip tag-chip--slate">18 درساً مقرراً</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-jump-bar" aria-label="التنقل السريع بين الوحدات">
+    <a class="mobile-jump-chip" href="#unit-1">الوحدة 1: المعلومات</a>
+    <a class="mobile-jump-chip" href="#unit-2">الوحدة 2: القوانين</a>
+    <a class="mobile-jump-chip" href="#unit-3">الوحدة 3: أمن المعلومات</a>
+    <a class="mobile-jump-chip" href="#unit-6">الوحدة 6: تصميم المعلومات</a>
+    <a class="mobile-jump-chip" href="#unit-7">الوحدة 7: الكمبيوترات</a>
+  </nav>
+
+  <div class="page-grid">
+    <aside class="toc-aside" aria-label="فهرس المقرر">
+      <h2 class="toc-title">فهرس الدروس المقررة</h2>
+      <ul class="toc-list">
+        <li class="toc-unit-group" style="border-top:none;padding-top:0;">
+          <a class="toc-unit-link" href="#unit-1"><span>الوحدة الأولى: ما هي المعلومات؟</span></a>
+          <ul class="toc-lessons">
+            <li><a class="toc-lesson-link" href="#u1-l1"><span>1.1 المعلومات والوسائط</span><span class="toc-check" id="toc-u1-l1"></span></a></li>
+            <li><a class="toc-lesson-link" href="#u1-l2"><span>1.2 أخلاقيات المعلومات</span><span class="toc-check" id="toc-u1-l2"></span></a></li>
+          </ul>
+        </li>
+        <li class="toc-unit-group">
+          <a class="toc-unit-link" href="#unit-2"><span>الوحدة الثانية: القوانين والحقوق</span></a>
+          <ul class="toc-lessons">
+            <li><a class="toc-lesson-link" href="#u2-l1"><span>2.1 البيانات الشخصية</span><span class="toc-check" id="toc-u2-l1"></span></a></li>
+            <li><a class="toc-lesson-link" href="#u2-l2"><span>2.2 حقوق الملكية الفكرية</span><span class="toc-check" id="toc-u2-l2"></span></a></li>
+            <li><a class="toc-lesson-link" href="#u2-l3"><span>2.3 استخدام المعلومات والكشف عنها</span><span class="toc-check" id="toc-u2-l3"></span></a></li>
+          </ul>
+        </li>
+        <li class="toc-unit-group">
+          <a class="toc-unit-link" href="#unit-3"><span>الوحدة الثالثة: أمن المعلومات</span></a>
+          <ul class="toc-lessons">
+            <li><a class="toc-lesson-link" href="#u3-l1"><span>3.1 التهديدات والعناصر الثلاثة</span><span class="toc-check" id="toc-u3-l1"></span></a></li>
+            <li><a class="toc-lesson-link" href="#u3-l2"><span>3.2 كلمات المرور والمصادقة</span><span class="toc-check" id="toc-u3-l2"></span></a></li>
+            <li><a class="toc-lesson-link" href="#u3-l3"><span>3.3 الاحتيال وسياسة الأمن</span><span class="toc-check" id="toc-u3-l3"></span></a></li>
+          </ul>
+        </li>
+        <li class="toc-unit-group">
+          <a class="toc-unit-link" href="#unit-6"><span>الوحدة السادسة: تصميم المعلومات</span></a>
+          <ul class="toc-lessons">
+            <li><a class="toc-lesson-link" href="#u6-l2"><span>6.2 النظام الثنائي وكمية البيانات</span><span class="toc-check" id="toc-u6-l2"></span></a></li>
+            <li><a class="toc-lesson-link" href="#u6-l3"><span>6.3 النظام السادس عشر</span><span class="toc-check" id="toc-u6-l3"></span></a></li>
+            <li><a class="toc-lesson-link" href="#u6-l4"><span>6.4 التمثيل الرقمي للأحرف</span><span class="toc-check" id="toc-u6-l4"></span></a></li>
+            <li><a class="toc-lesson-link" href="#u6-l5"><span>6.5 الجمع والطرح الثنائي</span><span class="toc-check" id="toc-u6-l5"></span></a></li>
+            <li><a class="toc-lesson-link" href="#u6-l6"><span>6.6 المتممات والأعداد السالبة</span><span class="toc-check" id="toc-u6-l6"></span></a></li>
+            <li><a class="toc-lesson-link" href="#u6-l8"><span>6.8 رقمنة الصور</span><span class="toc-check" id="toc-u6-l8"></span></a></li>
+            <li><a class="toc-lesson-link" href="#u6-l10"><span>6.10 تصميم البيانات</span><span class="toc-check" id="toc-u6-l10"></span></a></li>
+          </ul>
+        </li>
+        <li class="toc-unit-group">
+          <a class="toc-unit-link" href="#unit-7"><span>الوحدة السابعة: الكمبيوترات</span></a>
+          <ul class="toc-lessons">
+            <li><a class="toc-lesson-link" href="#u7-l1"><span>7.1 بنية الكمبيوتر</span><span class="toc-check" id="toc-u7-l1"></span></a></li>
+            <li><a class="toc-lesson-link" href="#u7-l2"><span>7.2 برامج الكمبيوتر</span><span class="toc-check" id="toc-u7-l2"></span></a></li>
+            <li><a class="toc-lesson-link" href="#u7-l3"><span>7.3 الدوائر المنطقية</span><span class="toc-check" id="toc-u7-l3"></span></a></li>
+          </ul>
+        </li>
+      </ul>
+    </aside>
+
+    <main class="main-column">
+      <!-- Progress Dashboard -->
+      <section class="progress-dashboard" aria-label="متابعة التقدم الدراسي">
+        <div class="dossier-bar" style="margin-bottom:0;">
+          <div class="dossier-bar-start">
+            <span class="dossier-pill">لوحة الإنجاز</span>
+            <span class="dossier-meta" id="progress-status-msg">ابدأ بمراجعة أي درس وعلّمه كمكتمل لحفظ تقدمك تلقائياً.</span>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="figure-card figure-card--tinted">
+            <div class="figure-label">الدروس المكتملة</div>
+            <div class="figure-value" id="kpi-lessons">0 / 18</div>
+            <div class="figure-sub">يشمل الدروس الـ 18 المقررة في الوحدات الخمس</div>
+          </div>
+          <div class="figure-card figure-card--tinted">
+            <div class="figure-label">الأسئلة المحلولة بنجاح</div>
+            <div class="figure-value" id="kpi-quizzes">0 / 15</div>
+            <div class="figure-sub">من تدريبات "تحدى معلوماتك" و"جرب بنفسك"</div>
+          </div>
+          <div class="figure-card figure-card--tinted">
+            <div class="figure-label">نسبة الجاهزية للامتحان</div>
+            <div class="figure-value" id="kpi-percent">0%</div>
+            <div class="figure-sub">تُحدّث تلقائياً مع المذاكرة وحل الاختبارات</div>
+          </div>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progressbar">
+          <div class="progress-fill" id="overall-progress-fill"></div>
+        </div>
+
+        <div class="progress-actions">
+          <button type="button" class="btn btn-secondary" onclick="exportProgressCsv()">
+            <i data-lucide="download" style="width:16px;height:16px;" aria-hidden="true"></i>
+            تصدير تقرير التقدم (CSV)
+          </button>
+          <button type="button" class="btn btn-danger-ghost" id="btn-reset-progress" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" style="width:16px;height:16px;" aria-hidden="true"></i>
+            إعادة تعيين التقدم
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- UNIT 1 -->
+      <!-- ========================================================= -->
+      <section class="unit-section" id="unit-1">
+        <div class="unit-header-block">
+          <div class="dossier-bar">
+            <div class="dossier-bar-start">
+              <span class="dossier-pill">الوحدة الأولى</span>
+              <span class="dossier-meta">الدرسان 1 و 2 · مقرر الترم الأول</span>
+            </div>
+          </div>
+          <h2 class="unit-title">ما هي المعلومات؟</h2>
+          <p class="unit-lead">كيف تتحول الحقائق المجردة إلى معرفة تساعد في اتخاذ القرار، وكيف نتحلى بأخلاقيات مسؤولة عند التعامل مع الوسائط الرقمية.</p>
+        </div>
+
+        <!-- U1 L1 -->
+        <article class="lesson-card" id="u1-l1">
+          <div class="lesson-header">
+            <div class="lesson-title-wrap">
+              <span class="index-num">01</span>
+              <h3 class="lesson-title">الدرس الأول: المعلومات والوسائط</h3>
+            </div>
+            <button type="button" class="btn btn-done" id="btn-done-u1-l1" aria-pressed="false" onclick="toggleLessonDone('u1-l1')">
+              <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>تحديد كمكتمل</span>
+            </button>
+          </div>
+
+          <div class="card-grid">
+            <div class="concept-tile">
+              <h4>1. البيانات (<bdi dir="ltr">Data</bdi>)</h4>
+              <p>حقائق أو أمور مجردة تُمثَّل باستخدام الأرقام أو الأحرف أو الرموز دون تفسير سياقي.</p>
+              <div class="concept-example">مثال: درجات الامتحان التجريبي، قراءة درجة الحرارة.</div>
+            </div>
+            <div class="concept-tile">
+              <h4>2. المعلومات (<bdi dir="ltr">Information</bdi>)</h4>
+              <p>لها معنى أو قيمة للمتلقي وتُستخدم لاتخاذ القرار. ليس لها شكل مادي ثابت كالأشياء الملموسة.</p>
+              <div class="concept-example">مثال: نتائج الامتحان التجريبي، الرسم البياني لدرجة الحرارة.</div>
+            </div>
+            <div class="concept-tile">
+              <h4>3. المعرفة (<bdi dir="ltr">Knowledge</bdi>)</h4>
+              <p>معلومات تم تحليلها وتنظيمها بشكل منهجي للمساعدة في حل المشكلات واتخاذ قرارات دقيقة.</p>
+              <div class="concept-example">مثال: نتائج تحليل القبول بالمدرسة، تحليل درجات الحرارة الدنيا خلال 20 عاماً.</div>
+            </div>
+          </div>
+
+          <div class="prose-block">
+            <p><strong>الخصائص الثلاث الأساسية للمعلومات:</strong></p>
+            <ul>
+              <li><strong>الاستمرارية (<bdi dir="ltr">Persistence</bdi>):</strong> بمجرد إنشاء المعلومات ونشرها، لا يمكن محوها بالكامل (مثل بقاء الشائعات أو المعلومات الخاطئة عبر الإنترنت لفترات طويلة).</li>
+              <li><strong>قابلية التكرار / النسخ (<bdi dir="ltr">Reproducibility</bdi>):</strong> إمكانية نسخ المعلومات بسهولة وبكميات كبيرة دون أي تدهور في الجودة (مثل نسخ الموسيقى أو الأفلام الرقمية).</li>
+              <li><strong>الانتشار (<bdi dir="ltr">Propagation</bdi>):</strong> سهولة توصيل المعلومات ونشرها بسرعة وعلى نطاق واسع عبر <strong>وسائل الإعلام الجماهيرية (<bdi dir="ltr">Mass Media</bdi>)</strong> كالصحف والتلفزيون، وكذلك الإنترنت الذي مكّن الأفراد أيضاً من النشر عالمياً.</li>
+            </ul>
+            <p><strong>تصنيف مصادر المعلومات:</strong> <strong>المعلومات الأولية (<bdi dir="ltr">Primary</bdi>)</strong> هي التي تحصل عليها من تجربتك الشخصية المباشرة أو أبحاثك واستطلاعاتك بنفسك (مثل تقارير التجارب وجداول الاستبيانات). أما <strong>المعلومات الثانوية (<bdi dir="ltr">Secondary</bdi>)</strong> فهي التي تحصل عليها عبر طرف ثالث (مثل الإحصاءات المنشورة على موقع جهاز الإحصاء أو معلومات مواقع الويب).</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>نوع الوسائط (<bdi dir="ltr">Media</bdi>)</th>
+                  <th>الوظيفة الأساسية</th>
+                  <th>أمثلة من الكتاب المدرسي</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>وسائط التعبير</strong></td>
+                  <td>تمثيل المحتوى والأفكار ليُدركها الإنسان</td>
+                  <td>الصوت، الفيديو، الكتابة النصية</td>
+                </tr>
+                <tr>
+                  <td><strong>وسائط النشر / الإرسال</strong></td>
+                  <td>نقل المعلومات وتوصيلها بين الأماكن والأشخاص</td>
+                  <td>الراديو، الهاتف، الإنترنت</td>
+                </tr>
+                <tr>
+                  <td><strong>وسائط التسجيل</strong></td>
+                  <td>حفظ المعلومات وتخزينها للرجوع إليها</td>
+                  <td>محرك أقراص <bdi dir="ltr">USB</bdi>، قرص <bdi dir="ltr">DVD</bdi>، الكتاب</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="aside-box">
+            <h4>الثقافة الإعلامية (<bdi dir="ltr">Media Literacy</bdi>)</h4>
+            <p>هي القدرة على فهم معنى وخصائص الوسائط المختلفة والتفسير الدقيق للمعلومات التي تنشرها، بدلاً من قبولها دون تمحيص أو مساءلة.</p>
+          </div>
+
+          <!-- Interactive Lab U1 -->
+          <div class="lab-panel" aria-label="تطبيق عملي لتصنيف المفاهيم والوسائط">
+            <div class="lab-header">
+              <h4 class="lab-title">
+                <i data-lucide="layers" style="width:18px;height:18px;" aria-hidden="true"></i>
+                مختبر التصنيف الفوري: البيانات أم المعلومات أم المعرفة؟
+              </h4>
+            </div>
+            <div class="lab-controls">
+              <div class="field-group">
+                <label for="u1-item-select">اختر مثالاً من الكتاب المدرسي:</label>
+                <select id="u1-item-select" class="field-select">
+                  <option value="0">درجات الامتحان التجريبي (أرقام خام)</option>
+                  <option value="1">نتائج الامتحان التجريبي</option>
+                  <option value="2">نتائج تحليل القبول في المدرسة المطلوبة</option>
+                  <option value="3">الرسم البياني لدرجة الحرارة</option>
+                  <option value="4">تحليل درجات الحرارة الدنيا خلال 20 عاماً</option>
+                  <option value="5">قرص DVD / محرك USB</option>
+                  <option value="6">الراديو / الإنترنت</option>
+                  <option value="7">الصوت / الفيديو</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="u1-cat-select">التصنيف الصحيح:</label>
+                <select id="u1-cat-select" class="field-select">
+                  <option value="data">بيانات (Data)</option>
+                  <option value="info">معلومات (Information)</option>
+                  <option value="know">معرفة (Knowledge)</option>
+                  <option value="media-expr">وسائط تعبير</option>
+                  <option value="media-trans">وسائط نشر / إرسال</option>
+                  <option value="media-rec">وسائط تسجيل</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-accent" onclick="checkU1Classifier()">تحقق من التصنيف</button>
+            </div>
+            <div id="u1-classifier-result" class="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </article>
+
+        <!-- U1 L2 -->
+        <article class="lesson-card" id="u1-l2">
+          <div class="lesson-header">
+            <div class="lesson-title-wrap">
+              <span class="index-num">02</span>
+              <h3 class="lesson-title">الدرس الثاني: أخلاقيات المعلومات</h3>
+            </div>
+            <button type="button" class="btn btn-done" id="btn-done-u1-l2" aria-pressed="false" onclick="toggleLessonDone('u1-l2')">
+              <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>تحديد كمكتمل</span>
+            </button>
+          </div>
+
+          <div class="prose-block">
+            <p><strong>أخلاقيات المعلومات (<bdi dir="ltr">Information Ethics</bdi>):</strong> هي المفاهيم والتوجهات الأساسية اللازمة للقيام بأنشطة مناسبة ومسؤولة في مجتمع المعلومات، وذلك <strong>بغض النظر عن وجود أو عدم وجود قوانين</strong> تمنع الفعل.</p>
+            <p><strong>قواعد النشر المسؤول عبر الإنترنت:</strong></p>
+            <ul>
+              <li>تذكّر أن المعلومات على الإنترنت تنتشر بسرعة وبمجرد نشرها لا تختفي بسهولة، وأن هناك أشخاصاً حقيقيين على الطرف الآخر من الشبكة.</li>
+              <li>يُمنع مشاركة صور أو مقاطع فيديو يمتلكها الآخرون أو يحتفظون بحقوق المؤلف عليها دون الحصول على إذن.</li>
+              <li>يُحظر تسريب المعلومات الشخصية للآخرين أو انتهاك خصوصيتهم.</li>
+              <li>امتنع تماماً عن نشر تعليقات تشهير أو قذف أو ممارسة <strong>التنمر الإلكتروني (<bdi dir="ltr">Cyber bullying</bdi>)</strong>، حتى على لوحات الإعلانات مجهولة الهوية.</li>
+            </ul>
+          </div>
+
+          <div class="card-grid">
+            <div class="concept-tile">
+              <h4>العلامة الجغرافية (<bdi dir="ltr">Geotagging</bdi>)</h4>
+              <p>بيانات خطوط الطول والعرض المضمنة تلقائياً في الصور ومقاطع الفيديو بالهواتف الذكية. تفيد في معرفة موقع الالتقاط، لكنها تشكل خطراً بكشف عنوان منزلك.</p>
+            </div>
+            <div class="concept-tile">
+              <h4>المعلومات المضللة والشائعات</h4>
+              <p>معلومات كاذبة تُنشر عمداً أو شائعات لا أساس لها من الصحة وتسبب أذى أو تضليلاً للرأي العام.</p>
+            </div>
+            <div class="concept-tile">
+              <h4>تسريب المعلومات الشخصية</h4>
+              <p>الكشف عن معلومات شخصية يجب أن تظل سرية وإتاحتها لطرف ثالث دون وجه حق.</p>
+            </div>
+            <div class="concept-tile">
+              <h4>إدمان الإنترنت والشبكات الاجتماعية</h4>
+              <p>إعطاء الأولوية لاستخدام الإنترنت على الدراسة والعمل والصحة مع فقدان السيطرة على الوقت. بينما توفر خدمات الشبكات الاجتماعية (<bdi dir="ltr">SNS</bdi>) بناء العلاقات ولكنها تصبح خطيرة عند سوء الاستخدام.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Unit 1 Quiz -->
+        <div class="quiz-box" aria-label="اختبار الوحدة الأولى">
+          <div class="quiz-header">
+            <h4 class="lab-title">تحدى معلوماتك — الوحدة الأولى</h4>
+            <span class="dossier-meta">من تدريبات الكتاب المدرسي</span>
+          </div>
+          <div class="quiz-q">
+            <p class="quiz-q-text">1. أيٌّ من العبارات الآتية يصف البيانات الإحصائية المنشورة على موقع جهاز الإحصاء عند استخدامها في بحثك؟</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q1', 0, false, this)">تُعد معلومات أولية</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q1', 1, true, this)">تُعد معلومات ثانوية</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q1', 2, false, this)">تُعد بيانات خام فقط</button>
+            </div>
+            <div class="quiz-feedback" id="fb-q1"></div>
+          </div>
+          <div class="quiz-q">
+            <p class="quiz-q-text">2. "قام شخص بنسخ قرص مضغوط موسيقي متاح تجارياً ووزعه على أصدقائه دون تدهور في الجودة". أي خاصية للمعلومات تمثلها هذه الحالة؟</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q2', 0, false, this)">الاستمرارية</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q2', 1, true, this)">قابلية التكرار (النسخ)</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q2', 2, false, this)">الانتشار</button>
+            </div>
+            <div class="quiz-feedback" id="fb-q2"></div>
+          </div>
+          <div class="quiz-q">
+            <p class="quiz-q-text">3. أيٌّ مما يلي يُعد تصرفاً سليماً وفق أخلاقيات المعلومات عند استخدام الإنترنت ووسائل التواصل الاجتماعي؟</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q3', 0, false, this)">الكتابة بحرية تامة في المنتديات المجهولة</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q3', 1, false, this)">نشر صور الأشخاص في المراكز التجارية دون إذن</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q3', 2, true, this)">التأكد من عدم انتهاك خصوصية الآخرين قبل النشر</button>
+            </div>
+            <div class="quiz-feedback" id="fb-q3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- UNIT 2 -->
+      <!-- ========================================================= -->
+      <section class="unit-section" id="unit-2">
+        <div class="unit-header-block">
+          <div class="dossier-bar">
+            <div class="dossier-bar-start">
+              <span class="dossier-pill">الوحدة الثانية</span>
+              <span class="dossier-meta">الدروس 1، 2، 3 · مقرر الترم الأول</span>
+            </div>
+          </div>
+          <h2 class="unit-title">القوانين والحقوق في مجتمع المعلومات</h2>
+          <p class="unit-lead">كيف يحمي القانون بياناتك الشخصية وصورتك، وما هي حقوق الملكية الفكرية الصناعية وحقوق المؤلف، وضوابط استخدام المعلومات.</p>
+        </div>
+
+        <!-- U2 L1 -->
+        <article class="lesson-card" id="u2-l1">
+          <div class="lesson-header">
+            <div class="lesson-title-wrap">
+              <span class="index-num">03</span>
+              <h3 class="lesson-title">الدرس الأول: البيانات الشخصية</h3>
+            </div>
+            <button type="button" class="btn btn-done" id="btn-done-u2-l1" aria-pressed="false" onclick="toggleLessonDone('u2-l1')">
+              <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>تحديد كمكتمل</span>
+            </button>
+          </div>
+
+          <div class="prose-block">
+            <p><strong>البيانات الشخصية (<bdi dir="ltr">Personal Information</bdi>):</strong> هي كل بيان أو معلومة تتعلق بشخص طبيعي على قيد الحياة مُحدد أو يمكن تحديده بشكل مباشر أو غير مباشر، من خلال الربط مع بيانات أخرى.</p>
+            <ul>
+              <li><strong>أمثلة مشمولة بالقانون:</strong> الاسم، العنوان، تاريخ الميلاد، الجنس، رقم الهاتف، عنوان البريد الإلكتروني، البيانات البيومترية (مثل بصمات الأصابع وقزحية العين)، أرقام الهوية الشخصية (جواز السفر، رخصة القيادة، الرقم القومي، الهوية الصحية — حتى لو كانت مجرد سلاسل أرقام لأنها تحدد الهوية عند دمجها).</li>
+              <li><strong>بيانات لا تُعد شخصية:</strong> المعلومات العامة غير المرتبطة بأفراد محددين مثل إحصاءات عدد السكان، حالة الطقس، أو معدل هطول الأمطار ودرجات الحرارة.</li>
+              <li><strong>البيانات الشخصية التي تتطلب عناية خاصة:</strong> مثل التاريخ الطبي والحالة الصحية والنفسية، الوضع الاقتصادي، والسجلات الجنائية؛ ولا يجوز تقديمها لأطراف ثالثة دون موافقة الفرد.</li>
+            </ul>
+          </div>
+
+          <div class="card-grid">
+            <div class="concept-tile">
+              <h4>حق الصورة وحماية الخصوصية</h4>
+              <p>حق الفرد في منع الآخرين من تصوير أو استخدام وجهه أو مظهره دون إذن. لا يجوز تحميل صور العائلة أو الأصدقاء أو الشخصيات العامة على وسائل التواصل دون إذنهم.</p>
+            </div>
+            <div class="concept-tile">
+              <h4>القيمة الاقتصادية لصور المشاهير</h4>
+              <p>تمتلك صور المشاهير والرياضيين قيمة اقتصادية، لذا يُحظر طباعة صورة مشهور على قميص وبيعه للربح دون إذن منه، حتى لو رسمت الصورة بنفسك.</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>آلية حماية البيانات في الشركات والمنظمات</th>
+                  <th>المبدأ التشغيلي</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>نظام الموافقة الصريحة المسبقة (<bdi dir="ltr">Opt-in</bdi>)</strong></td>
+                  <td>يشترط الحصول على موافقة صريحة ومسبقة من المستخدم قبل جمع بياناته الشخصية أو معالجتها أو تقديم الخدمة له.</td>
+                </tr>
+                <tr>
+                  <td><strong>نظام الاعتراض الصريح (<bdi dir="ltr">Opt-out</bdi>)</strong></td>
+                  <td>يتيح لمقدم الخدمة معالجة بيانات المستخدم أو الاستمرار في تقديم الخدمة، ما لم يُبدِ المستخدم اعتراضاً صريحاً أو يطلب وقف المعالجة.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- U2 L2 -->
+        <article class="lesson-card" id="u2-l2">
+          <div class="lesson-header">
+            <div class="lesson-title-wrap">
+              <span class="index-num">04</span>
+              <h3 class="lesson-title">الدرس الثاني: حقوق الملكية الفكرية</h3>
+            </div>
+            <button type="button" class="btn btn-done" id="btn-done-u2-l2" aria-pressed="false" onclick="toggleLessonDone('u2-l2')">
+              <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>تحديد كمكتمل</span>
+            </button>
+          </div>
+
+          <div class="prose-block">
+            <p>تحمي <strong>حقوق الملكية الفكرية</strong> الإبداعات الذهنية والاختراعات، وتنقسم إلى فرعين رئيسيين:</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>نوع الحق</th>
+                  <th>الفرع</th>
+                  <th>ما يحميه</th>
+                  <th>آلية النشأة ومدة الحماية</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>براءة الاختراع</strong></td>
+                  <td>الملكية الصناعية</td>
+                  <td>اختراعات الأشياء أو الطرق التكنولوجية</td>
+                  <td>بالتسجيل في مكتب البراءات · <strong>20 عاماً</strong> من تاريخ تقديم الطلب</td>
+                </tr>
+                <tr>
+                  <td><strong>حق التصميم</strong></td>
+                  <td>الملكية الصناعية</td>
+                  <td>الأفكار المتعلقة بالجوانب التقنية لشكل المنتج أو هيكله</td>
+                  <td>بالتسجيل في مكتب البراءات</td>
+                </tr>
+                <tr>
+                  <td><strong>العلامة التجارية</strong></td>
+                  <td>الملكية الصناعية</td>
+                  <td>العلامات والشعارات المميزة للسلع والخدمات</td>
+                  <td><strong>10 سنوات</strong> من التسجيل، قابلة للتجديد للحفاظ على الحق</td>
+                </tr>
+                <tr>
+                  <td><strong>حقوق المؤلف (الطبع والنشر)</strong></td>
+                  <td>حقوق المؤلف</td>
+                  <td>الأعمال الأدبية والفنية والعلمية</td>
+                  <td>تنشأ <strong>تلقائياً دون تسجيل</strong> (حتى للقاصرين والهواة بصرف النظر عن الجودة) · <strong>50 عاماً بعد وفاة المبدع</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="aside-box">
+            <h4>انتبه لأمثلة انتهاك حقوق المؤلف في الكتاب المدرسي</h4>
+            <p>يُعد انتهاكاً لحقوق المؤلف: نشر نص رواية أو كتاب كامل (مثل "الأيام" لطه حسين أو "وحي القلم" لمصطفى صادق الرافعي) على موقعك أو مدونتك دون إذن، أو تسجيل فيلم يُبث تلفزيونياً وتوزيعه، أو تنزيل موسيقى/فيديو مع العلم بأنه مرفوع بشكل غير قانوني، أو نشر برنامج إذاعي محمي (مثل حواديت "أبلة فضيلة") دون إذن.</p>
+          </div>
+        </article>
+
+        <!-- U2 L3 -->
+        <article class="lesson-card" id="u2-l3">
+          <div class="lesson-header">
+            <div class="lesson-title-wrap">
+              <span class="index-num">05</span>
+              <h3 class="lesson-title">الدرس الثالث: استخدام المعلومات والكشف عنها</h3>
+            </div>
+            <button type="button" class="btn btn-done" id="btn-done-u2-l3" aria-pressed="false" onclick="toggleLessonDone('u2-l3')">
+              <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>تحديد كمكتمل</span>
+            </button>
+          </div>
+
+          <div class="prose-block">
+            <p>يتطلب الاستخدام الآمن والمسؤول للمعلومات الموازنة بين الاستفادة منها وحماية حقوق أصحابها عند الكشف عنها أو مشاركتها:</p>
+            <ul>
+              <li><strong>منع النقل لأطراف ثالثة:</strong> يُحظر نقل البيانات الشخصية لفرد ما إلى أطراف خارجية دون موافقة صاحبها (مثل حفظ المدرسة لأرقام هواتف أولياء الأمور وعناوينهم في ملفات آمنة وعدم مشاركتها مع جهات خارجية).</li>
+              <li><strong>الحذر من رسائل الاحتيال:</strong> عدم الرد على رسائل البريد الإلكتروني مجهولة المصدر التي تطلب التحقق من بياناتك الشخصية.</li>
+              <li><strong>الاستخدام المصرح به للمحتوى:</strong> عند توظيف أعمال إبداعية أو صور أو بيانات للآخرين، يجب الحصول على إذن مسبق أو الالتزام بنطاق الاستخدام المسموح به قانوناً.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Unit 2 Quiz -->
+        <div class="quiz-box" aria-label="اختبار الوحدة الثانية">
+          <div class="quiz-header">
+            <h4 class="lab-title">تحدى معلوماتك — الوحدة الثانية</h4>
+            <span class="dossier-meta">من تدريبات الكتاب المدرسي</span>
+          </div>
+          <div class="quiz-q">
+            <p class="quiz-q-text">4. أيٌّ من العبارات الآتية غير صحيح بشأن حقوق الطبع والنشر (حقوق المؤلف)؟</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q4', 0, true, this)">تُمنح فقط عند تقديم طلب لمكتب براءات الاختراع</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q4', 1, false, this)">تنشأ حقوق المؤلف حتى لو كان المبدع قاصراً</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q4', 2, false, this)">تستمر مدة الحماية 50 عاماً بعد وفاة المبدع</button>
+            </div>
+            <div class="quiz-feedback" id="fb-q4"></div>
+          </div>
+          <div class="quiz-q">
+            <p class="quiz-q-text">5. ما النظام الذي يتيح لمقدم الخدمة معالجة بيانات المستخدم ما لم يُبدِ المستخدم اعتراضاً صريحاً؟</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q5', 0, false, this)">نظام الموافقة المسبقة (<bdi dir="ltr">Opt-in</bdi>)</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q5', 1, true, this)">نظام الاعتراض الصريح (<bdi dir="ltr">Opt-out</bdi>)</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q5', 2, false, this)">حق الصورة</button>
+            </div>
+            <div class="quiz-feedback" id="fb-q5"></div>
+          </div>
+          <div class="quiz-q">
+            <p class="quiz-q-text">6. كم تبلغ مدة حماية براءة الاختراع، وما مدة حماية العلامة التجارية؟</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q6', 0, true, this)">براءة الاختراع 20 عاماً، والعلامة التجارية 10 سنوات قابلة للتجديد</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q6', 1, false, this)">براءة الاختراع 10 سنوات، والعلامة التجارية 50 عاماً</button>
+            </div>
+            <div class="quiz-feedback" id="fb-q6"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- UNIT 3 -->
+      <!-- ========================================================= -->
+      <section class="unit-section" id="unit-3">
+        <div class="unit-header-block">
+          <div class="dossier-bar">
+            <div class="dossier-bar-start">
+              <span class="dossier-pill">الوحدة الثالثة</span>
+              <span class="dossier-meta">الدروس 1، 2، 3 فقط · مقرر الترم الأول</span>
+            </div>
+          </div>
+          <h2 class="unit-title">أمن المعلومات</h2>
+          <p class="unit-lead">إدارة المعلومات والحفاظ على سريتها وسلامتها وتوافرها أمام تهديدات الاختراق والبرمجيات الخبيثة والاحتيال الرقمي.</p>
+        </div>
+
+        <!-- U3 L1 -->
+        <article class="lesson-card" id="u3-l1">
+          <div class="lesson-header">
+            <div class="lesson-title-wrap">
+              <span class="index-num">06</span>
+              <h3 class="lesson-title">الدرس الأول: تهديدات وإجراءات مواجهة أمن المعلومات (1)</h3>
+            </div>
+            <button type="button" class="btn btn-done" id="btn-done-u3-l1" aria-pressed="false" onclick="toggleLessonDone('u3-l1')">
+              <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>تحديد كمكتمل</span>
+            </button>
+          </div>
+
+          <div class="prose-block">
+            <p><strong>أمن المعلومات (<bdi dir="ltr">Information Security</bdi>):</strong> هو عملية إدارة المعلومات بشكل صحيح والحفاظ عليها آمنة، ويقوم على <strong>ثلاثة عناصر أساسية</strong>:</p>
+          </div>
+
+          <div class="card-grid">
+            <div class="concept-tile">
+              <h4>1. السرية (<bdi dir="ltr">Confidentiality</bdi>)</h4>
+              <p>الحالة التي يمكن فيها فقط للأفراد المصرّح لهم الوصول إلى المعلومات.</p>
+              <div class="concept-example">التهديد: التنصت، تسرب كلمة المرور، تسرب المعلومات. التدبير: غرف وصول مخصصة للمصرح لهم.</div>
+            </div>
+            <div class="concept-tile">
+              <h4>2. السلامة / التكامل (<bdi dir="ltr">Integrity</bdi>)</h4>
+              <p>الحالة التي لم يتم فيها تدمير المعلومات أو العبث بها أو التلاعب بها أو محوها.</p>
+              <div class="concept-example">التهديد: التلاعب بالمعلومات أو تدميرها. التدبير: حفظ سجلات الوصول والتعديلات للتتبع.</div>
+            </div>
+            <div class="concept-tile">
+              <h4>3. التوافرية / التوفر (<bdi dir="ltr">Availability</bdi>)</h4>
+              <p>الحالة التي يمكن فيها الوصول إلى المعلومات في أي وقت عند الحاجة دون انقطاع.</p>
+              <div class="concept-example">التهديد: توقف النظام أو انقطاع الخدمة. التدبير: تركيب إمدادات طاقة احتياطية للأنظمة الحيوية.</div>
+            </div>
+          </div>
+
+          <div class="prose-block">
+            <p><strong>تهديدات متنوعة لأمن المعلومات:</strong></p>
+            <ul>
+              <li><strong>الوصول غير المصرّح به (<bdi dir="ltr">Unauthorized Access</bdi>) والاختراق (<bdi dir="ltr">Cracking</bdi>):</strong> التسلل إلى نظام بشكل غير قانوني للتلاعب بالبيانات أو محوها أو سرقتها (ويُسمى مرتكبه المخترق <bdi dir="ltr">Cracker</bdi>). ويشمل قانون الوصول غير المصرح به استخدام هوية وكلمة مرور شخص آخر دون إذن أو تخزينها أو مشاركتها دون مبرر.</li>
+              <li><strong>البرمجيات الخبيثة (<bdi dir="ltr">Malware</bdi>):</strong> مصطلح عام للبرامج الضارة (تشمل فيروس الكمبيوتر، الدودة، حصان طروادة) وتنتقل عبر مواقع الويب، مرفقات البريد الإلكتروني، محركات <bdi dir="ltr">USB</bdi>، أو الشبكات.</li>
+              <li><strong>برامج الإعلانات المتسللة (<bdi dir="ltr">Adware</bdi>):</strong> تعرض إعلانات لم يقصد المستخدم رؤيتها.</li>
+              <li><strong>مسجل لوحة المفاتيح (<bdi dir="ltr">Keylogger</bdi>):</strong> برنامج يسرب البيانات وضغطات المفاتيح المخزنة على الحاسوب إلى الخارج.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- U3 L2 -->
+        <article class="lesson-card" id="u3-l2">
+          <div class="lesson-header">
+            <div class="lesson-title-wrap">
+              <span class="index-num">07</span>
+              <h3 class="lesson-title">الدرس الثاني: التهديدات والتدابير المضادة في أمن المعلومات (2)</h3>
+            </div>
+            <button type="button" class="btn btn-done" id="btn-done-u3-l2" aria-pressed="false" onclick="toggleLessonDone('u3-l2')">
+              <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>تحديد كمكتمل</span>
+            </button>
+          </div>
+
+          <div class="prose-block">
+            <p><strong>1. كلمات المرور والمصادقة:</strong> لتعزيز الأمان تُستخدم طرق المصادقة التي تجمع بين عنصرين مختلفين من عوامل التحقق الثلاثة: <strong>المعرفة</strong> (ما تعرفه ككلمة المرور)، <strong>البيومترية</strong> (خصائصك الحيوية كبصمة الإصبع وقزحية العين)، و<strong>الحيازة</strong> (ما تمتلكه كالهاتف أو البطاقة).</p>
+            <p><strong>2. التدابير الأمنية الأساسية لحماية الأنظمة:</strong></p>
+            <ul>
+              <li><strong>التحكم في الوصول (<bdi dir="ltr">Access Control</bdi>):</strong> تقييد استخدام النظام أو البيانات على مستخدمين محددين يتم التحقق منهم بالمصادقة.</li>
+              <li><strong>جدار الحماية (<bdi dir="ltr">Firewall</bdi>):</strong> نظام يُثبّت عند نقاط دخول الشبكة لإخفاء أجهزة الشبكة المحلية (<bdi dir="ltr">LAN</bdi>) عن الخارج، ومنع الوصول غير المصرح به من الخارج وتسرب البيانات من الداخل.</li>
+              <li><strong>مكافحة الفيروسات والتحديث والنسخ الاحتياطي:</strong> تثبيت برنامج مكافحة فيروسات وتحديث تعريفاته، وتحديث نظام التشغيل والتطبيقات باستمرار لسد <strong>الثغرات الأمنية (<bdi dir="ltr">Security Holes</bdi>)</strong>، مع إنشاء نسخ احتياطية بانتظام.</li>
+            </ul>
+          </div>
+
+          <!-- Interactive Password Combinatorics Lab -->
+          <div class="lab-panel" aria-label="حاسبة تركيبات كلمات المرور">
+            <div class="lab-header">
+              <h4 class="lab-title">
+                <i data-lucide="key-round" style="width:18px;height:18px;" aria-hidden="true"></i>
+                حاسبة تركيبات كلمات المرور الممكنة (<bdi dir="ltr">aⁿ</bdi>)
+              </h4>
+              <button type="button" class="btn btn-secondary" onclick="setPasswordPreset(36, 4)">تمرين الكتاب (<bdi dir="ltr">0–9</bdi> و <bdi dir="ltr">a–z</bdi> · 4 أحرف)</button>
+            </div>
+            <div class="lab-controls">
+              <div class="field-group">
+                <label for="pwd-charset">مجموعة الأحرف المسموحة (<bdi dir="ltr">a</bdi>):</label>
+                <select id="pwd-charset" class="field-select" onchange="updatePasswordComb()">
+                  <option value="10">الأرقام فقط (0–9) ← 10</option>
+                  <option value="26">الحروف الإنجليزية الصغيرة فقط (a–z) ← 26</option>
+                  <option value="36" selected>الأرقام (0–9) + الحروف الصغيرة (a–z) ← 36</option>
+                  <option value="62">أرقام + حروف صغيرة + حروف كبيرة ← 62</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="pwd-length">طول كلمة المرور (<bdi dir="ltr">n</bdi> خانات):</label>
+                <input id="pwd-length" type="number" class="field-input field-input-ltr" min="1" max="12" value="4" oninput="updatePasswordComb()">
+              </div>
+            </div>
+            <div class="readout-row">
+              <div class="readout-box">
+                <div class="k">الصيغة الأسية (<bdi dir="ltr">aⁿ</bdi>)</div>
+                <div class="v" id="pwd-formula">36⁴</div>
+              </div>
+              <div class="readout-box">
+                <div class="k">إجمالي التركيبات الممكنة</div>
+                <div class="v" id="pwd-total">1,679,616</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- U3 L3 -->
+        <article class="lesson-card" id="u3-l3">
+          <div class="lesson-header">
+            <div class="lesson-title-wrap">
+              <span class="index-num">08</span>
+              <h3 class="lesson-title">الدرس الثالث: التهديدات والتدابير المضادة في أمن المعلومات (3)</h3>
+            </div>
+            <button type="button" class="btn btn-done" id="btn-done-u3-l3" aria-pressed="false" onclick="toggleLessonDone('u3-l3')">
+              <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>تحديد كمكتمل</span>
+            </button>
+          </div>
+
+          <div class="card-grid">
+            <div class="concept-tile">
+              <h4>الاحتيال بالفواتير (<bdi dir="ltr">Fraudulent Billing</bdi>)</h4>
+              <p>احتيال تُصدر فيه فاتورة لشخص مقابل خدمة وهمية لم يستخدمها أبداً بهدف الحصول على المال.</p>
+            </div>
+            <div class="concept-tile">
+              <h4>الاحتيال بنقرة واحدة (<bdi dir="ltr">One-Click Fraud</bdi>)</h4>
+              <p>النقر على رابط <bdi dir="ltr">URL</bdi> في موقع أو بريد يؤدي تلقائياً لرسالة تدّعي إبرام عقد وتطالب بدفع مبالغ مالية باهظة.</p>
+            </div>
+            <div class="concept-tile">
+              <h4>التصيد (<bdi dir="ltr">Phishing</bdi>)</h4>
+              <p>التظاهر بصفة مؤسسة مالية أو جهة موثوقة لخداع المستخدمين لإدخال معرفهم وكلمة مرورهم ثم إساءة استخدامها.</p>
+            </div>
+            <div class="concept-tile">
+              <h4>استخراج بيانات البطاقات</h4>
+              <p>الاستخراج غير القانوني للمعلومات من بطاقة ائتمان أو بطاقة بنكية لشخص آخر.</p>
+            </div>
+          </div>
+
+          <div class="aside-box">
+            <h4>سياسة أمن المعلومات (<bdi dir="ltr">Information Security Policy</bdi>)</h4>
+            <p>هي السياسة الأساسية ومجموعة المعايير والقواعد التي تضعها الشركة أو المؤسسة للحفاظ على أمن المعلومات وحمايتها من التهديدات.</p>
+          </div>
+        </article>
+
+        <!-- Unit 3 Quiz -->
+        <div class="quiz-box" aria-label="اختبار الوحدة الثالثة">
+          <div class="quiz-header">
+            <h4 class="lab-title">تحدى معلوماتك — الوحدة الثالثة</h4>
+            <span class="dossier-meta">من تدريبات الكتاب المدرسي</span>
+          </div>
+          <div class="quiz-q">
+            <p class="quiz-q-text">7. أيٌّ من العناصر التالية يحققه إجراء "الاحتفاظ بسجلات الوصول إلى البيانات والتعديلات التي تتم عليها لتمكين التتبع"؟</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q7', 0, false, this)">السرية (<bdi dir="ltr">Confidentiality</bdi>)</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q7', 1, true, this)">السلامة / التكامل (<bdi dir="ltr">Integrity</bdi>)</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q7', 2, false, this)">التوافر (<bdi dir="ltr">Availability</bdi>)</button>
+            </div>
+            <div class="quiz-feedback" id="fb-q7"></div>
+          </div>
+          <div class="quiz-q">
+            <p class="quiz-q-text">8. ما المصطلح الذي يصف "النظام المثبت عند نقاط دخول الشبكة لإخفاء أجهزة الشبكة المحلية ومنع الوصول غير المصرح به وتسرب البيانات"؟</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q8', 0, true, this)">جدار الحماية (<bdi dir="ltr">Firewall</bdi>)</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q8', 1, false, this)">مسجل لوحة المفاتيح (<bdi dir="ltr">Keylogger</bdi>)</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q8', 2, false, this)">الاحتيال بنقرة واحدة</button>
+            </div>
+            <div class="quiz-feedback" id="fb-q8"></div>
+          </div>
+          <div class="quiz-q">
+            <p class="quiz-q-text">9. إذا كان يمكن استخدام الأرقام <bdi dir="ltr">(0–9)</bdi> والحروف الصغيرة <bdi dir="ltr">(a–z)</bdi> في كلمة مرور مكونة من 4 أحرف، فما عدد التركيبات الممكنة بصيغة <bdi dir="ltr">aⁿ</bdi>؟</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q9', 0, false, this)"><bdi dir="ltr">26⁴</bdi></button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q9', 1, true, this)"><bdi dir="ltr">36⁴</bdi></button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q9', 2, false, this)"><bdi dir="ltr">4³⁶</bdi></button>
+            </div>
+            <div class="quiz-feedback" id="fb-q9"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- UNIT 6 -->
+      <!-- ========================================================= -->
+      <section class="unit-section" id="unit-6">
+        <div class="unit-header-block">
+          <div class="dossier-bar">
+            <div class="dossier-bar-start">
+              <span class="dossier-pill">الوحدة السادسة</span>
+              <span class="dossier-meta">الدروس 2، 3، 4، 5، 6، 8، 10 فقط · مقرر الترم الأول</span>
+            </div>
+          </div>
+          <h2 class="unit-title">تصميم المعلومات وتمثيل البيانات رقمياً</h2>
+          <p class="unit-lead">لغة الأصفار والآحاد في الحاسوب: التحويل بين الأنظمة العددية، ترميز الأحرف، العمليات الحسابية والمتممات، رقمنة الصور، ومبادئ تصميم البيانات.</p>
+        </div>
+
+        <!-- U6 L2 + L3 Combined Interactive Lab + Lesson Cards -->
+        <article class="lesson-card" id="u6-l2">
+          <div class="lesson-header">
+            <div class="lesson-title-wrap">
+              <span class="index-num">6.2</span>
+              <h3 class="lesson-title">الدرس الثاني: النظام الثنائي وكمية البيانات</h3>
+            </div>
+            <button type="button" class="btn btn-done" id="btn-done-u6-l2" aria-pressed="false" onclick="toggleLessonDone('u6-l2')">
+              <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>تحديد كمكتمل</span>
+            </button>
+          </div>
+
+          <div class="prose-block">
+            <p>يعتمد الحاسوب على <strong>النظام الثنائي (<bdi dir="ltr">Binary</bdi>)</strong> الذي يمثّل الأرقام باستخدام رمزين فقط: <bdi dir="ltr">0</bdi> و <bdi dir="ltr">1</bdi>.</p>
+            <ul>
+              <li><strong>البت (<bdi dir="ltr">bit</bdi>) والبايت (<bdi dir="ltr">Byte</bdi>):</strong> البت هو أصغر وحدة بيانات (<bdi dir="ltr">0</bdi> أو <bdi dir="ltr">1</bdi>)، وكل <strong><bdi dir="ltr">1 Byte = 8 bits</bdi></strong>.</li>
+              <li><strong>التحويل من الثنائي إلى العشري:</strong> نضرب كل خانة في وزنها من قوى العدد 2 (<bdi dir="ltr">…, 2³, 2², 2¹, 2⁰</bdi>). مثلاً: <bdi dir="ltr">101101(2) = 32 + 0 + 8 + 4 + 0 + 1 = 45</bdi>.</li>
+              <li><strong>التحويل من العشري إلى الثنائي:</strong> بالقسمة المتكررة على 2 وأخذ البواقي من الأسفل للأعلى. مثلاً: <bdi dir="ltr">13 = 1101(2)</bdi>، <bdi dir="ltr">128 = 10000000(2)</bdi>، <bdi dir="ltr">138 = 10001010(2)</bdi>.</li>
+            </ul>
+          </div>
+
+          <div class="aside-box">
+            <h4>مسألة كمية البيانات من الكتاب المدرسي</h4>
+            <p>كم عدد الصور التي حجم كل منها <bdi dir="ltr">2 MB</bdi> ويمكن تخزينها على محرك أقراص فلاش <bdi dir="ltr">USB</bdi> سعته <bdi dir="ltr">32 GB</bdi>؟<br>
+            باستخدام التحويل القياسي العشري (<bdi dir="ltr">1 GB = 1,000 MB</bdi>): <bdi dir="ltr">32 × 1,000 ÷ 2 = 16,000</bdi> صورة. (وبالنظام الثنائي <bdi dir="ltr">1024 MB</bdi> تساوي <bdi dir="ltr">16,384</bdi> صورة).</p>
+          </div>
+        </article>
+
+        <article class="lesson-card" id="u6-l3">
+          <div class="lesson-header">
+            <div class="lesson-title-wrap">
+              <span class="index-num">6.3</span>
+              <h3 class="lesson-title">الدرس الثالث: النظام السادس عشر (<bdi dir="ltr">Hexadecimal</bdi>)</h3>
+            </div>
+            <button type="button" class="btn btn-done" id="btn-done-u6-l3" aria-pressed="false" onclick="toggleLessonDone('u6-l3')">
+              <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>تحديد كمكتمل</span>
+            </button>
+          </div>
+
+          <div class="prose-block">
+            <p>يُستخدم النظام السادس عشر لاختصار سلاسل الأرقام الثنائية الطويلة؛ ويعتمد على 16 رمزاً: الأرقام <bdi dir="ltr">0–9</bdi> ثم الأحرف <bdi dir="ltr">A=10, B=11, C=12, D=13, E=14, F=15</bdi>.</p>
+            <ul>
+              <li><strong>القاعدة الذهبية للتحويل (ثنائي ↔ سادس عشر):</strong> كل خانة واحدة في النظام السادس عشر تقابل <strong>4 بتات</strong> في النظام الثنائي بدءاً من اليمين (أقل <bdi dir="ltr">bit</bdi>).</li>
+              <li><strong>مثال الكتاب (<bdi dir="ltr">C6(16)</bdi>):</strong> <bdi dir="ltr">C = 1100(2)</bdi> و <bdi dir="ltr">6 = 0110(2)</bdi> ← معاً <bdi dir="ltr">11000110(2)</bdi>، وبالعشري = <bdi dir="ltr">128 + 64 + 4 + 2 = 198</bdi>.</li>
+            </ul>
+          </div>
+
+          <!-- Interactive 8-bit Binary / Decimal / Hex Lab -->
+          <div class="lab-panel" aria-label="المختبر التفاعلي للأنظمة العددية">
+            <div class="lab-header">
+              <h4 class="lab-title">
+                <i data-lucide="binary" style="width:18px;height:18px;" aria-hidden="true"></i>
+                المختبر التفاعلي للتحويل (8 بت · ثنائي ↔ عشري ↔ سادس عشر)
+              </h4>
+              <div style="display:flex;flex-wrap:wrap;gap:var(--space-xs);">
+                <button type="button" class="btn btn-secondary" onclick="setByteValue(198)">مثال الكتاب <bdi dir="ltr">C6(16)</bdi></button>
+                <button type="button" class="btn btn-secondary" onclick="setByteValue(165)">مثال <bdi dir="ltr">A5(16)</bdi></button>
+                <button type="button" class="btn btn-secondary" onclick="setByteValue(138)"><bdi dir="ltr">138</bdi></button>
+              </div>
+            </div>
+
+            <p style="margin:0;font-size:0.9rem;color:var(--on-surface-variant);">انقر على أي خانة بت لقلب قيمتها بين <bdi dir="ltr">0</bdi> و <bdi dir="ltr">1</bdi>، أو أدخل قيمة في أحد الحقول:</p>
+
+            <div class="bit-strip" id="bit-strip-container">
+              <!-- Generated cleanly by JS or static 8 buttons -->
+              <button type="button" class="bit-btn" data-bit="7" aria-pressed="true" onclick="toggleBit(7)"><span class="bit-digit" id="bit-d-7">1</span><span class="bit-weight">128 (2⁷)</span></button>
+              <button type="button" class="bit-btn" data-bit="6" aria-pressed="true" onclick="toggleBit(6)"><span class="bit-digit" id="bit-d-6">1</span><span class="bit-weight">64 (2⁶)</span></button>
+              <button type="button" class="bit-btn" data-bit="5" aria-pressed="false" onclick="toggleBit(5)"><span class="bit-digit" id="bit-d-5">0</span><span class="bit-weight">32 (2⁵)</span></button>
+              <button type="button" class="bit-btn" data-bit="4" aria-pressed="false" onclick="toggleBit(4)"><span class="bit-digit" id="bit-d-4">0</span><span class="bit-weight">16 (2⁴)</span></button>
+              <button type="button" class="bit-btn" data-bit="3" aria-pressed="false" onclick="toggleBit(3)"><span class="bit-digit" id="bit-d-3">0</span><span class="bit-weight">8 (2³)</span></button>
+              <button type="button" class="bit-btn" data-bit="2" aria-pressed="true" onclick="toggleBit(2)"><span class="bit-digit" id="bit-d-2">1</span><span class="bit-weight">4 (2²)</span></button>
+              <button type="button" class="bit-btn" data-bit="1" aria-pressed="true" onclick="toggleBit(1)"><span class="bit-digit" id="bit-d-1">1</span><span class="bit-weight">2 (2¹)</span></button>
+              <button type="button" class="bit-btn" data-bit="0" aria-pressed="false" onclick="toggleBit(0)"><span class="bit-digit" id="bit-d-0">0</span><span class="bit-weight">1 (2⁰)</span></button>
+            </div>
+
+            <div class="lab-controls">
+              <div class="field-group">
+                <label for="conv-dec">القيمة العشرية (0–255):</label>
+                <input id="conv-dec" type="number" min="0" max="255" value="198" class="field-input field-input-ltr" oninput="updateFromDec(this.value)">
+              </div>
+              <div class="field-group">
+                <label for="conv-hex">القيمة بالسادس عشر (00–FF):</label>
+                <input id="conv-hex" type="text" maxlength="2" value="C6" class="field-input field-input-ltr" oninput="updateFromHex(this.value)">
+              </div>
+            </div>
+
+            <div class="readout-row">
+              <div class="readout-box">
+                <div class="k">الثنائي (مقسّم 4 + 4 بت)</div>
+                <div class="v" id="conv-bin-split">1100 0110</div>
+              </div>
+              <div class="readout-box">
+                <div class="k">الخانة العليا ↔ السفلى</div>
+                <div class="v" id="conv-nibbles">C (1100) | 6 (0110)</div>
+              </div>
+              <div class="readout-box">
+                <div class="k">مجموع القيم المكانية</div>
+                <div class="v" id="conv-sum-detail">128 + 64 + 4 + 2 = 198</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- U6 L4 -->
+        <article class="lesson-card" id="u6-l4">
+          <div class="lesson-header">
+            <div class="lesson-title-wrap">
+              <span class="index-num">6.4</span>
+              <h3 class="lesson-title">الدرس الرابع: التمثيل الرقمي للأحرف</h3>
+            </div>
+            <button type="button" class="btn btn-done" id="btn-done-u6-l4" aria-pressed="false" onclick="toggleLessonDone('u6-l4')">
+              <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>تحديد كمكتمل</span>
+            </button>
+          </div>
+
+          <div class="prose-block">
+            <p><strong>رمز الحرف (<bdi dir="ltr">Character Code</bdi>):</strong> النظام الذي يعيّن الأحرف والرموز إلى قيم ثنائية أو سادس عشرية ليفهمها الحاسوب.</p>
+            <ul>
+              <li><strong>رمز <bdi dir="ltr">ASCII</bdi>:</strong> يمثّل الأحرف الإنجليزية والأرقام والرموز باستخدام <strong><bdi dir="ltr">1 Byte</bdi></strong> (ويمكن لـ 1 بايت تمثيل <bdi dir="ltr">256</bdi> نوعاً من الأحرف عند استخدام البتات الثمانية، و128 في الجدول الأساسي 7 بت).</li>
+              <li><strong>نظام يونيكود (<bdi dir="ltr">Unicode</bdi>):</strong> نظام ترميز عالمي يستوعب أنظمة الكتابة للبلدان في جميع أنحاء العالم (بما فيها العربية وغيرها)، حيث يمكن لـ <bdi dir="ltr">2 Byte</bdi> تمثيل <bdi dir="ltr">65,536</bdi> نوعاً من الأحرف.</li>
+            </ul>
+          </div>
+
+          <details class="inline-details">
+            <summary>عرض جدول رموز ASCII المرجعي من الكتاب المدرسي (<bdi dir="ltr">0x20 – 0x7F</bdi>)</summary>
+            <div class="table-wrap" style="margin-top:var(--space-sm);">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>الـ 4 بتات السفلى (Hex)</th>
+                    <th class="mono-cell">2 (0010)</th>
+                    <th class="mono-cell">3 (0011)</th>
+                    <th class="mono-cell">4 (0100)</th>
+                    <th class="mono-cell">5 (0101)</th>
+                    <th class="mono-cell">6 (0110)</th>
+                    <th class="mono-cell">7 (0111)</th>
+                  </tr>
+                </thead>
+                <tbody id="ascii-ref-tbody"></tbody>
+              </table>
+            </div>
+          </details>
+
+          <!-- Interactive ASCII Encoder -->
+          <div class="lab-panel" aria-label="محاكي ترميز الأحرف">
+            <div class="lab-header">
+              <h4 class="lab-title">
+                <i data-lucide="type" style="width:18px;height:18px;" aria-hidden="true"></i>
+                مُرمّز نصوص <bdi dir="ltr">ASCII</bdi> التفاعلي وحاسبة حجم النص
+              </h4>
+              <div style="display:flex;flex-wrap:wrap;gap:var(--space-xs);">
+                <button type="button" class="btn btn-secondary" onclick="setAsciiPreset('Love')">مثال <bdi dir="ltr">Love</bdi></button>
+                <button type="button" class="btn btn-secondary" onclick="setAsciiPreset('HappyBirthday')">سؤال <bdi dir="ltr">HappyBirthday</bdi></button>
+                <button type="button" class="btn btn-secondary" onclick="setAsciiPreset('Harinezumi')">شفرة <bdi dir="ltr">486172696E657A756D69</bdi></button>
+              </div>
+            </div>
+            <div class="lab-controls">
+              <div class="field-group">
+                <label for="ascii-input">أدخل كلمة إنجليزية (أحرف أو أرقام <bdi dir="ltr">ASCII</bdi>):</label>
+                <input id="ascii-input" type="text" maxlength="24" value="Love" class="field-input field-input-ltr" oninput="updateAsciiLab(this.value)">
+              </div>
+            </div>
+            <div class="readout-row">
+              <div class="readout-box">
+                <div class="k">حجم البيانات بالبايت والبت</div>
+                <div class="v" id="ascii-size-out">4 Bytes (32 bits)</div>
+              </div>
+              <div class="readout-box">
+                <div class="k">التمثيل بالسادس عشر</div>
+                <div class="v" id="ascii-hex-out">4C 6F 76 65</div>
+              </div>
+            </div>
+            <div class="ascii-tokens" id="ascii-tokens-out"></div>
+          </div>
+        </article>
+
+        <!-- U6 L5 & L6 -->
+        <article class="lesson-card" id="u6-l5">
+          <div class="lesson-header">
+            <div class="lesson-title-wrap">
+              <span class="index-num">6.5</span>
+              <h3 class="lesson-title">الدرس الخامس: العمليات الحسابية العددية [1] — الجمع والطرح الثنائي</h3>
+            </div>
+            <button type="button" class="btn btn-done" id="btn-done-u6-l5" aria-pressed="false" onclick="toggleLessonDone('u6-l5')">
+              <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>تحديد كمكتمل</span>
+            </button>
+          </div>
+
+          <div class="prose-block">
+            <p>تُنفَّذ عمليتا الجمع والطرح في النظام الثنائي منزلةً بمنزلة من اليمين إلى اليسار تماماً مثل النظام العشري:</p>
+            <ul>
+              <li>قواعد الجمع الثنائي: <bdi dir="ltr">0 + 0 = 0</bdi> · <bdi dir="ltr">0 + 1 = 1</bdi> · <bdi dir="ltr">1 + 1 = 10(2)</bdi> (نضع <bdi dir="ltr">0</bdi> ونحمل <bdi dir="ltr">1</bdi> للمنزلة التالية) · <bdi dir="ltr">1 + 1 + 1 = 11(2)</bdi> (نضع <bdi dir="ltr">1</bdi> ونحمل <bdi dir="ltr">1</bdi>).</li>
+              <li>مثال الكتاب: <bdi dir="ltr">1001(2) + 0101(2) = 1110(2)</bdi> (يكافئ <bdi dir="ltr">9 + 5 = 14</bdi>).</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="lesson-card" id="u6-l6">
+          <div class="lesson-header">
+            <div class="lesson-title-wrap">
+              <span class="index-num">6.6</span>
+              <h3 class="lesson-title">الدرس السادس: العمليات الحسابية العددية [2] — المتممات والطرح بالمكملات</h3>
+            </div>
+            <button type="button" class="btn btn-done" id="btn-done-u6-l6" aria-pressed="false" onclick="toggleLessonDone('u6-l6')">
+              <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>تحديد كمكتمل</span>
+            </button>
+          </div>
+
+          <div class="prose-block">
+            <p>يستطيع الحاسوب تمثيل الأعداد السالبة وتنفيذ الطرح باستخدام الجمع فقط عبر <strong>المتممات (<bdi dir="ltr">Complements</bdi>)</strong>:</p>
+            <ol>
+              <li><strong>المتمم الأحادي (عكس البتات):</strong> نقلب كل <bdi dir="ltr">0</bdi> إلى <bdi dir="ltr">1</bdi> وكل <bdi dir="ltr">1</bdi> إلى <bdi dir="ltr">0</bdi>.</li>
+              <li><strong>المتمم الثنائي (تمثيل السالب):</strong> نضيف <bdi dir="ltr">1</bdi> إلى المتمم الأحادي.</li>
+              <li><strong>الطرح بالمكملات (<bdi dir="ltr">A − B</bdi>):</strong> نجمع <bdi dir="ltr">A + (المتمم الثنائي للعدد B)</bdi>، وإذا نتج حمل إضافي في الخانة الخامسة (في نظام 4 بت) يُهمل وتكون النتيجة موجبة وصحيحة.</li>
+            </ol>
+          </div>
+
+          <!-- Interactive Binary Arithmetic & Complement Lab -->
+          <div class="lab-panel" aria-label="محاكي الجمع والطرح الثنائي بالمكملات">
+            <div class="lab-header">
+              <h4 class="lab-title">
+                <i data-lucide="calculator" style="width:18px;height:18px;" aria-hidden="true"></i>
+                محاكي الحسابات الثنائية (4 بت: جمع وطرح بالمتمم الثنائي)
+              </h4>
+            </div>
+            <div class="lab-controls">
+              <div class="field-group">
+                <label for="bin-op-a">العدد الأول A (عشري <bdi dir="ltr">0–15</bdi>):</label>
+                <input id="bin-op-a" type="number" min="0" max="15" value="9" class="field-input field-input-ltr" oninput="updateBinaryMath()">
+              </div>
+              <div class="field-group">
+                <label for="bin-op-type">العملية:</label>
+                <select id="bin-op-type" class="field-select" onchange="updateBinaryMath()">
+                  <option value="add">جمع ثنائي (A + B)</option>
+                  <option value="sub">طرح بالمتمم الثنائي (A − B)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="bin-op-b">العدد الثاني B (عشري <bdi dir="ltr">0–15</bdi>):</label>
+                <input id="bin-op-b" type="number" min="0" max="15" value="5" class="field-input field-input-ltr" oninput="updateBinaryMath()">
+              </div>
+            </div>
+            <div class="readout-row">
+              <div class="readout-box">
+                <div class="k">تمثيل A و B بـ 4 بت</div>
+                <div class="v" id="bin-ab-repr">A = 1001 | B = 0101</div>
+              </div>
+              <div class="readout-box">
+                <div class="k">خطوة التحويل / الترحيل</div>
+                <div class="v" id="bin-step-repr" style="font-size:0.95rem;">Carry: 0 0 1 0</div>
+              </div>
+              <div class="readout-box">
+                <div class="k">الناتج الثنائي والعشري</div>
+                <div class="v" id="bin-result-repr">1110(2) = 14</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- U6 L8 -->
+        <article class="lesson-card" id="u6-l8">
+          <div class="lesson-header">
+            <div class="lesson-title-wrap">
+              <span class="index-num">6.8</span>
+              <h3 class="lesson-title">الدرس الثامن: رقمنة الصور</h3>
+            </div>
+            <button type="button" class="btn btn-done" id="btn-done-u6-l8" aria-pressed="false" onclick="toggleLessonDone('u6-l8')">
+              <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>تحديد كمكتمل</span>
+            </button>
+          </div>
+
+          <div class="prose-block">
+            <p><strong>الخطوات الثلاث لرقمنة الصورة:</strong> (1) تقسيم الصورة إلى أقسام شبكية متباعدة بالتساوي (<strong>البكسل <bdi dir="ltr">Pixel</bdi></strong>) ← (2) استبدال مستويات السطوع واللون لكل منطقة بقيم صحيحة وفق قاعدة ثابتة ← (3) تمثيل الأعداد الصحيحة في النظام الثنائي.</p>
+            <ul>
+              <li><strong>وحدة <bdi dir="ltr">dpi</bdi>:</strong> تعبّر عن درجة كثافة البكسل، وكلما زادت الدقة وعدد التدرجات (البتات المخصصة لكل بكسل) أصبحت الصورة أكثر سلاسة ووضوحاً.</li>
+            </ul>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>وجه المقارنة</th>
+                  <th>الصورة النقطية (<bdi dir="ltr">Raster / Bitmap</bdi>)</th>
+                  <th>الصورة المتجهية (<bdi dir="ltr">Vector</bdi>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>طريقة التمثيل</strong></td>
+                  <td>مجموعة نقاط صغيرة (بكسلات)</td>
+                  <td>معادلات وتعبيرات رياضية لإحداثيات النقاط وسماكة الخطوط والألوان</td>
+                </tr>
+                <tr>
+                  <td><strong>عند التكبير</strong></td>
+                  <td>تظهر حواف متعرجة بشكل ملحوظ</td>
+                  <td>تحافظ على حدتها ونعومتها مهما تم تكبيرها</td>
+                </tr>
+                <tr>
+                  <td><strong>الاستخدام الأنسب</strong></td>
+                  <td>الصور الفوتوغرافية ذات التفاصيل اللونية الدقيقة</td>
+                  <td>الشعارات والرسوم ذات الملامح والحدود الواضحة (برامج الرسم المتجهي)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Interactive Image Size Calculator -->
+          <div class="lab-panel" aria-label="حاسبة حجم الصورة الرقمية">
+            <div class="lab-header">
+              <h4 class="lab-title">
+                <i data-lucide="image" style="width:18px;height:18px;" aria-hidden="true"></i>
+                حاسبة حجم الصورة الرقمية غير المضغوطة
+              </h4>
+              <button type="button" class="btn btn-secondary" onclick="setImagePreset()">مسألة الكتاب (<bdi dir="ltr">1280 × 720</bdi> · <bdi dir="ltr">24 bit</bdi>)</button>
+            </div>
+            <div class="lab-controls">
+              <div class="field-group">
+                <label for="img-w">العرض (بكسل):</label>
+                <input id="img-w" type="number" min="1" max="10000" value="1280" class="field-input field-input-ltr" oninput="updateImageSize()">
+              </div>
+              <div class="field-group">
+                <label for="img-h">الارتفاع (بكسل):</label>
+                <input id="img-h" type="number" min="1" max="10000" value="720" class="field-input field-input-ltr" oninput="updateImageSize()">
+              </div>
+              <div class="field-group">
+                <label for="img-bpp">عمق اللون (بت/بكسل):</label>
+                <select id="img-bpp" class="field-select" onchange="updateImageSize()">
+                  <option value="1">1 bit (لونان: أبيض وأسود)</option>
+                  <option value="8">8 bit (256 تدرجاً)</option>
+                  <option value="24" selected>24 bit (لون كامل RGB · 16.7 مليون لون)</option>
+                </select>
+              </div>
+            </div>
+            <div class="readout-row">
+              <div class="readout-box">
+                <div class="k">إجمالي البكسلات</div>
+                <div class="v" id="img-pixels">921,600 px</div>
+              </div>
+              <div class="readout-box">
+                <div class="k">الحجم بالبايت</div>
+                <div class="v" id="img-bytes">2,764,800 B</div>
+              </div>
+              <div class="readout-box">
+                <div class="k">الحجم بالميغابايت (<bdi dir="ltr">1 MB = 1,000,000 B</bdi>)</div>
+                <div class="v" id="img-mb">2.76 MB</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- U6 L10 -->
+        <article class="lesson-card" id="u6-l10">
+          <div class="lesson-header">
+            <div class="lesson-title-wrap">
+              <span class="index-num">6.10</span>
+              <h3 class="lesson-title">الدرس العاشر: تصميم البيانات (<bdi dir="ltr">Information Design</bdi>)</h3>
+            </div>
+            <button type="button" class="btn btn-done" id="btn-done-u6-l10" aria-pressed="false" onclick="toggleLessonDone('u6-l10')">
+              <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>تحديد كمكتمل</span>
+            </button>
+          </div>
+
+          <div class="prose-block">
+            <p><strong>تصميم البيانات:</strong> عملية تنظيم والتعبير الإبداعي عن البيانات وفقاً لغرضها، مما يضمن نقل الرسالة المقصودة بشكل صحيح إلى الجمهور المستهدف.</p>
+          </div>
+
+          <div class="card-grid">
+            <div class="concept-tile">
+              <h4>1. التجريد (<bdi dir="ltr">Abstraction</bdi>)</h4>
+              <p>استخراج العناصر الضرورية فقط من كمية كبيرة من البيانات لنقل الفكرة ببساطة (مثل تلخيص نص في نقاط مركزة).</p>
+            </div>
+            <div class="concept-tile">
+              <h4>2. التصور (<bdi dir="ltr">Visualization</bdi>)</h4>
+              <p>تمثيل البيانات بصرياً لتسهيل قراءتها ومقارنتها (مثل تجميع نتائج الاستطلاع في جداول ورسوم بيانية).</p>
+            </div>
+            <div class="concept-tile">
+              <h4>3. الهيكلة (<bdi dir="ltr">Structuring</bdi>)</h4>
+              <p>فهم الصورة العامة وتنظيم العلاقات والتسلسل الهرمي بين العناصر بوضوح (مثل تنظيم صفحة ويب في قوائم هرمية).</p>
+            </div>
+            <div class="concept-tile">
+              <h4>الرسم التصويري والأيقونة</h4>
+              <p><strong>الرسم التصويري (<bdi dir="ltr">Pictogram</bdi>):</strong> رمز ينقل معلومة دون كلمات في المحطات والمطارات.<br><strong>الأيقونة (<bdi dir="ltr">Icon</bdi>):</strong> رمز يمثّل برنامجاً أو وظيفة على الحاسوب أو الهاتف.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Unit 6 Quiz -->
+        <div class="quiz-box" aria-label="اختبار الوحدة السادسة">
+          <div class="quiz-header">
+            <h4 class="lab-title">تحدى معلوماتك — الوحدة السادسة</h4>
+            <span class="dossier-meta">من تدريبات الكتاب المدرسي</span>
+          </div>
+          <div class="quiz-q">
+            <p class="quiz-q-text">10. ما المكافئ السادس عشر للعدد الثنائي <bdi dir="ltr">11011011(2)</bdi>؟</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q10', 0, true, this)"><bdi dir="ltr">DB(16)</bdi></button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q10', 1, false, this)"><bdi dir="ltr">BD(16)</bdi></button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q10', 2, false, this)"><bdi dir="ltr">DC(16)</bdi></button>
+            </div>
+            <div class="quiz-feedback" id="fb-q10"></div>
+          </div>
+          <div class="quiz-q">
+            <p class="quiz-q-text">11. ما حجم البيانات عند كتابة كلمة <bdi dir="ltr">"HappyBirthday"</bdi> بترميز <bdi dir="ltr">ASCII</bdi>؟</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q11', 0, false, this)">12 Byte</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q11', 1, true, this)">13 Byte (104 bits)</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q11', 2, false, this)">26 Byte</button>
+            </div>
+            <div class="quiz-feedback" id="fb-q11"></div>
+          </div>
+          <div class="quiz-q">
+            <p class="quiz-q-text">12. أيٌّ من العبارات الآتية غير صحيح كتفسير للتمثيل الرقمي للصور؟</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q12', 0, false, this)">وحدة <bdi dir="ltr">dpi</bdi> تمثل درجة كثافة البكسل</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q12', 1, true, this)">كلما كانت قيم الدقة والتدرج أصغر، كانت الصورة الناتجة أكثر سلاسة</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q12', 2, false, this)">عدد التدرجات يعتمد على عدد البتات لكل بكسل</button>
+            </div>
+            <div class="quiz-feedback" id="fb-q12"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- UNIT 7 -->
+      <!-- ========================================================= -->
+      <section class="unit-section" id="unit-7">
+        <div class="unit-header-block">
+          <div class="dossier-bar">
+            <div class="dossier-bar-start">
+              <span class="dossier-pill">الوحدة السابعة</span>
+              <span class="dossier-meta">الدروس 1، 2، 3 · مقرر الترم الأول</span>
+            </div>
+          </div>
+          <h2 class="unit-title">الكمبيوترات: البنية والبرمجيات والدوائر المنطقية</h2>
+          <p class="unit-lead">المكونات الخمسة للحاسوب وتدفق البيانات والتحكم، طبقات أنظمة التشغيل والتطبيقات، وكيف تنفذ البوابات المنطقية عمليات الجمع الثنائي.</p>
+        </div>
+
+        <!-- U7 L1 -->
+        <article class="lesson-card" id="u7-l1">
+          <div class="lesson-header">
+            <div class="lesson-title-wrap">
+              <span class="index-num">7.1</span>
+              <h3 class="lesson-title">الدرس الأول: بنية الكمبيوتر</h3>
+            </div>
+            <button type="button" class="btn btn-done" id="btn-done-u7-l1" aria-pressed="false" onclick="toggleLessonDone('u7-l1')">
+              <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>تحديد كمكتمل</span>
+            </button>
+          </div>
+
+          <div class="prose-block">
+            <p>يتكون الحاسوب من <strong>الأجهزة (<bdi dir="ltr">Hardware</bdi>)</strong> مثل الوحدة الرئيسية و<strong>الأجهزة الطرفية (<bdi dir="ltr">Peripheral Devices</bdi>)</strong> المتصلة به (لوحة المفاتيح، الفأرة، الشاشة، الطابعة). وتعتمد بنيته على <strong>المكونات الخمسة الرئيسية</strong>:</p>
+            <ol>
+              <li><strong>وحدة الإدخال:</strong> إدخال البيانات والأوامر إلى الذاكرة الرئيسية.</li>
+              <li><strong>وحدة التخزين:</strong> تشمل <strong>الذاكرة الرئيسية</strong> (تتعامل مباشرة مع المعالج) و<strong>ذاكرة التخزين الثانوية</strong> (مثل <bdi dir="ltr">SSD</bdi> للحفظ الدائم).</li>
+              <li><strong>وحدة التحكم (ضمن <bdi dir="ltr">CPU</bdi>):</strong> تقرأ التعليمات وتُصدر إشارات التحكم لبقية المكونات.</li>
+              <li><strong>وحدة الحساب والمنطق <bdi dir="ltr">ALU</bdi> (ضمن <bdi dir="ltr">CPU</bdi>):</strong> تنفذ العمليات الحسابية والمنطقية على البيانات.</li>
+              <li><strong>وحدة الإخراج:</strong> عرض النتائج من الذاكرة الرئيسية للمستخدم.</li>
+            </ol>
+            <p><strong>معايير التوصيل في الكتاب:</strong> <bdi dir="ltr">HDMI</bdi> (متوافق مع التلفزيونات الرقمية ومعدات الصوت)، <bdi dir="ltr">Ethernet</bdi> (معيار للشبكات المحلية السلكية مع المحاور وأجهزة التوجيه)، <bdi dir="ltr">USB</bdi> (لتوصيل الطرفيات ووسائط الفلاش)، و <bdi dir="ltr">SSD</bdi> (وحدة تخزين ثانوية).</p>
+          </div>
+
+          <!-- Interactive 5-Component Computer Architecture Schematic -->
+          <div class="lab-panel" aria-label="المخطط التفاعلي لبنية الكمبيوتر">
+            <div class="lab-header">
+              <h4 class="lab-title">
+                <i data-lucide="cpu" style="width:18px;height:18px;" aria-hidden="true"></i>
+                المخطط التفاعلي لمكونات الحاسوب الخمسة (انقر على أي مكون لاستعراض وظيفته)
+              </h4>
+            </div>
+            <div class="svg-stage">
+              <svg viewBox="0 0 760 320" role="img" aria-label="مخطط المكونات الخمسة الرئيسية للكمبيوتر وتدفق البيانات والتحكم">
+                <defs>
+                  <marker id="arrow-data" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                    <path d="M0,0 L8,4 L0,8 Z" fill="var(--secondary)"/>
+                  </marker>
+                  <marker id="arrow-ctrl" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                    <path d="M0,0 L8,4 L0,8 Z" fill="var(--data-4)"/>
+                  </marker>
+                </defs>
+
+                <!-- CPU Wrapper -->
+                <rect x="245" y="16" width="270" height="128" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="6 4"/>
+                <text x="380" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface-variant)">وحدة المعالجة المركزية (CPU)</text>
+
+                <!-- Control Unit -->
+                <g class="arch-node is-active" id="node-ctrl" onclick="selectArchNode('ctrl')">
+                  <rect x="260" y="48" width="112" height="80" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <text x="316" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">وحدة التحكم</text>
+                  <text x="316" y="104" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">Control Unit</text>
+                </g>
+
+                <!-- ALU -->
+                <g class="arch-node" id="node-alu" onclick="selectArchNode('alu')">
+                  <rect x="388" y="48" width="112" height="80" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <text x="444" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">الحساب والمنطق</text>
+                  <text x="444" y="104" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">ALU</text>
+                </g>
+
+                <!-- Main Memory -->
+                <g class="arch-node" id="node-mem" onclick="selectArchNode('mem')">
+                  <rect x="295" y="182" width="170" height="58" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <text x="380" y="208" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">الذاكرة الرئيسية</text>
+                  <text x="380" y="226" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">Main Memory</text>
+                </g>
+
+                <!-- Secondary Storage -->
+                <g class="arch-node" id="node-sec" onclick="selectArchNode('sec')">
+                  <rect x="295" y="256" width="170" height="52" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <text x="380" y="280" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">التخزين الثانوي</text>
+                  <text x="380" y="298" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">SSD / HDD</text>
+                </g>
+
+                <!-- Input Device (Right in RTL visual reading) -->
+                <g class="arch-node" id="node-in" onclick="selectArchNode('in')">
+                  <rect x="570" y="176" width="160" height="70" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <text x="650" y="207" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">وحدة الإدخال</text>
+                  <text x="650" y="227" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">لوحة المفاتيح · الفأرة</text>
+                </g>
+
+                <!-- Output Device (Left in RTL visual reading) -->
+                <g class="arch-node" id="node-out" onclick="selectArchNode('out')">
+                  <rect x="30" y="176" width="160" height="70" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <text x="110" y="207" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">وحدة الإخراج</text>
+                  <text x="110" y="227" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">الشاشة · الطابعة</text>
+                </g>
+
+                <!-- Data Flow Arrows (solid teal) -->
+                <line x1="570" y1="211" x2="473" y2="211" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-data)"/>
+                <line x1="295" y1="211" x2="198" y2="211" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-data)"/>
+                <line x1="444" y1="182" x2="444" y2="136" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-data)"/>
+                <line x1="418" y1="128" x2="418" y2="174" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-data)"/>
+                <line x1="362" y1="256" x2="362" y2="246" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-data)"/>
+                <line x1="398" y1="240" x2="398" y2="250" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-data)"/>
+
+                <!-- Control Flow Arrows (dashed brick-red) -->
+                <line x1="372" y1="88" x2="382" y2="88" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-ctrl)"/>
+                <line x1="316" y1="128" x2="316" y2="174" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-ctrl)"/>
+                <path d="M260,88 L110,88 L110,168" fill="none" stroke="var(--data-4)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-ctrl)"/>
+                <path d="M316,48 L316,8 L650,8 L650,168" fill="none" stroke="var(--data-4)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-ctrl)"/>
+
+                <!-- Legend -->
+                <line x1="560" y1="286" x2="600" y2="286" stroke="var(--secondary)" stroke-width="2.5"/>
+                <text x="610" y="290" font-size="11" font-weight="700" fill="var(--secondary)">تدفق البيانات</text>
+                <line x1="560" y1="306" x2="600" y2="306" stroke="var(--data-4)" stroke-width="2.5" stroke-dasharray="4 3"/>
+                <text x="610" y="310" font-size="11" font-weight="700" fill="var(--data-4)">تدفق التحكم</text>
+              </svg>
+            </div>
+            <div class="aside-box" id="arch-detail-box" aria-live="polite">
+              <h4>وحدة التحكم (<bdi dir="ltr">Control Unit</bdi>)</h4>
+              <p>تجلب التعليمات من الذاكرة الرئيسية وتفسرها وتُرسل إشارات التحكم (الخطوط المتقطعة) لتنسيق عمل وحدة الحساب والمنطق والإدخال والإخراج والذاكرة.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- U7 L2 -->
+        <article class="lesson-card" id="u7-l2">
+          <div class="lesson-header">
+            <div class="lesson-title-wrap">
+              <span class="index-num">7.2</span>
+              <h3 class="lesson-title">الدرس الثاني: برامج الكمبيوتر</h3>
+            </div>
+            <button type="button" class="btn btn-done" id="btn-done-u7-l2" aria-pressed="false" onclick="toggleLessonDone('u7-l2')">
+              <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>تحديد كمكتمل</span>
+            </button>
+          </div>
+
+          <div class="prose-block">
+            <p><strong>البرمجيات (<bdi dir="ltr">Software</bdi>):</strong> البرامج والبيانات التي تعمل على الأجهزة (<bdi dir="ltr">Hardware</bdi>)، وتنقسم إلى:</p>
+          </div>
+
+          <div class="card-grid">
+            <div class="concept-tile">
+              <h4>1. برمجيات النظام (<bdi dir="ltr">System Software</bdi>)</h4>
+              <p>البرامج اللازمة لتشغيل الأجهزة، وأهمها <strong>نظام التشغيل (<bdi dir="ltr">OS</bdi>)</strong> المسؤول عن <strong>إدارة المهام</strong> و<strong>إدارة الذاكرة</strong> و<strong>إدارة الملفات</strong> (مثل: <bdi dir="ltr">Windows, macOS, Android</bdi>).</p>
+            </div>
+            <div class="concept-tile">
+              <h4>2. برامج تشغيل الأجهزة (<bdi dir="ltr">Device Drivers</bdi>)</h4>
+              <p>برامج تتحكم في الاتصال بين الأجهزة الطرفية المتصلة بالكمبيوتر (مثل الطابعة) والبرمجيات ونظام التشغيل.</p>
+            </div>
+            <div class="concept-tile">
+              <h4>3. برامج التطبيقات (<bdi dir="ltr">Application Software</bdi>)</h4>
+              <p>برامج تُنفذ على الحاسوب ومصممة لغرض محدد للمستخدم، مثل برامج معالجة النصوص وبرامج جداول البيانات.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- U7 L3 -->
+        <article class="lesson-card" id="u7-l3">
+          <div class="lesson-header">
+            <div class="lesson-title-wrap">
+              <span class="index-num">7.3</span>
+              <h3 class="lesson-title">الدرس الثالث: الدوائر المنطقية</h3>
+            </div>
+            <button type="button" class="btn btn-done" id="btn-done-u7-l3" aria-pressed="false" onclick="toggleLessonDone('u7-l3')">
+              <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>تحديد كمكتمل</span>
+            </button>
+          </div>
+
+          <div class="prose-block">
+            <p><strong>العمليات المنطقية:</strong> تُنفّذ باستخدام القيمتين <bdi dir="ltr">1</bdi> (صحيح <bdi dir="ltr">True</bdi>) و <bdi dir="ltr">0</bdi> (خطأ <bdi dir="ltr">False</bdi>) عبر <strong>الدوائر المنطقية (<bdi dir="ltr">Logic Circuits</bdi>)</strong>، ويوضح <strong>جدول الصواب (<bdi dir="ltr">Truth Table</bdi>)</strong> جميع المجموعات الممكنة للمدخلات والمخرجات.</p>
+            <ul>
+              <li><strong>دائرة الجامع النصفي (<bdi dir="ltr">Half Adder</bdi>):</strong> تجمع بتّين (<bdi dir="ltr">A, B</bdi>)؛ تُخرج مجموعهما <bdi dir="ltr">S = A XOR B</bdi> والترحيل <bdi dir="ltr">C = A AND B</bdi>.</li>
+              <li><strong>دائرة الجامع الكامل (<bdi dir="ltr">Full Adder</bdi>):</strong> تستخدم دائرتَي جامع نصفي وبوابة <bdi dir="ltr">OR</bdi> لجمع <bdi dir="ltr">A</bdi> و <bdi dir="ltr">B</bdi> مع الترحيل القادم من المنزلة الأصغر <bdi dir="ltr">Cin</bdi>، وتنتج <bdi dir="ltr">S</bdi> و <bdi dir="ltr">Cout</bdi>.</li>
+            </ul>
+          </div>
+
+          <!-- Interactive Logic Gate & Adder Simulator -->
+          <div class="lab-panel" aria-label="محاكي الدوائر المنطقية والجامع النصفي والكامل">
+            <div class="lab-header">
+              <h4 class="lab-title">
+                <i data-lucide="git-merge" style="width:18px;height:18px;" aria-hidden="true"></i>
+                مختبر الدوائر المنطقية والجامع الكامل (<bdi dir="ltr">Full Adder</bdi>)
+              </h4>
+              <button type="button" class="btn btn-secondary" onclick="setAdderPreset(1, 1, 0)">تمرين الكتاب (<bdi dir="ltr">A=1, B=1, Cin=0</bdi>)</button>
+            </div>
+
+            <div class="lab-controls">
+              <div class="field-group">
+                <label for="gate-select">جدول الصواب للبوابة الأساسية:</label>
+                <select id="gate-select" class="field-select" onchange="updateLogicLab()">
+                  <option value="AND">بوابة AND (الضرب المنطقي)</option>
+                  <option value="OR">بوابة OR (الجمع المنطقي)</option>
+                  <option value="XOR">بوابة XOR (أو الحصرية)</option>
+                  <option value="NAND">بوابة NAND (نفي AND)</option>
+                  <option value="NOR">بوابة NOR (نفي OR)</option>
+                  <option value="NOT">بوابة NOT (النفي للمدخل A)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>المدخل <bdi dir="ltr">A</bdi>:</label>
+                <button type="button" class="btn btn-secondary" id="btn-in-a" onclick="toggleLogicInput('A')">A = 1</button>
+              </div>
+              <div class="field-group">
+                <label>المدخل <bdi dir="ltr">B</bdi>:</label>
+                <button type="button" class="btn btn-secondary" id="btn-in-b" onclick="toggleLogicInput('B')">B = 1</button>
+              </div>
+              <div class="field-group">
+                <label>الاستلاف/الترحيل السابق <bdi dir="ltr">Cin</bdi>:</label>
+                <button type="button" class="btn btn-secondary" id="btn-in-cin" onclick="toggleLogicInput('Cin')">Cin = 0</button>
+              </div>
+            </div>
+
+            <div class="readout-row">
+              <div class="readout-box">
+                <div class="k">خرج البوابة المختارة (<bdi dir="ltr" id="gate-name-lbl">AND</bdi>)</div>
+                <div class="v" id="gate-out-val">1</div>
+              </div>
+              <div class="readout-box">
+                <div class="k">الجامع النصفي الأول (<bdi dir="ltr">A + B</bdi>)</div>
+                <div class="v" id="ha1-out-val">S₁ = 0 | C₁ = 1</div>
+              </div>
+              <div class="readout-box">
+                <div class="k">الجامع الكامل (<bdi dir="ltr">A + B + Cin</bdi>)</div>
+                <div class="v" id="fa-out-val">S = 0 | Cout = 1</div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th colspan="3" style="text-align:center;">جدول الصواب المباشر للبوابة المختارة</th>
+                  </tr>
+                  <tr>
+                    <th class="mono-cell">A</th>
+                    <th class="mono-cell">B</th>
+                    <th class="mono-cell">X (المخرج)</th>
+                  </tr>
+                </thead>
+                <tbody id="gate-truth-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- Unit 7 Quiz -->
+        <div class="quiz-box" aria-label="اختبار الوحدة السابعة">
+          <div class="quiz-header">
+            <h4 class="lab-title">تحدى معلوماتك — الوحدة السابعة</h4>
+            <span class="dossier-meta">من تدريبات الكتاب المدرسي</span>
+          </div>
+          <div class="quiz-q">
+            <p class="quiz-q-text">13. أيٌّ من البرامج التالية يتحكم في الاتصال بين الأجهزة المتصلة بجهاز كمبيوتر والبرمجيات؟</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q13', 0, false, this)">برامج التطبيقات (<bdi dir="ltr">Applications</bdi>)</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q13', 1, true, this)">برامج تشغيل الأجهزة (<bdi dir="ltr">Device Drivers</bdi>)</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q13', 2, false, this)">وحدة المعالجة المركزية (<bdi dir="ltr">CPU</bdi>)</button>
+            </div>
+            <div class="quiz-feedback" id="fb-q13"></div>
+          </div>
+          <div class="quiz-q">
+            <p class="quiz-q-text">14. في دائرة الجامع النصفي (<bdi dir="ltr">Half Adder</bdi>)، إذا كان المدخلان <bdi dir="ltr">A = 1</bdi> و <bdi dir="ltr">B = 1</bdi>، فما قيمتا الجمع <bdi dir="ltr">S</bdi> والترحيل <bdi dir="ltr">C</bdi>؟</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q14', 0, true, this)"><bdi dir="ltr">S = 0, C = 1</bdi></button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q14', 1, false, this)"><bdi dir="ltr">S = 1, C = 0</bdi></button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q14', 2, false, this)"><bdi dir="ltr">S = 1, C = 1</bdi></button>
+            </div>
+            <div class="quiz-feedback" id="fb-q14"></div>
+          </div>
+          <div class="quiz-q">
+            <p class="quiz-q-text">15. في دائرة الجامع الكامل عندما يكون <bdi dir="ltr">A = 1, B = 1, Cin = 0</bdi>، ما قيمتا المخرج النهائي <bdi dir="ltr">S</bdi> والترحيل <bdi dir="ltr">Cout</bdi>؟</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q15', 0, false, this)"><bdi dir="ltr">S = 0, Cout = 0</bdi></button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q15', 1, true, this)"><bdi dir="ltr">S = 0, Cout = 1</bdi></button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q15', 2, false, this)"><bdi dir="ltr">S = 1, Cout = 1</bdi></button>
+            </div>
+            <div class="quiz-feedback" id="fb-q15"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="doc-footer">
+        <span>المصدر المرجعي: كتاب البرمجة والذكاء الاصطناعي — مقدمة في تكنولوجيا المعلومات والاتصالات للصف الأول الثانوي (2025 – 2026).</span>
+        <span>يشمل المنهج الفعلي للترم الأول فقط مع استبعاد الأجزاء الملغية ومقرر الترم الثاني.</span>
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // Tracked lesson IDs (15 cards matching all 13 lessons + 6.5/6.6 split)
+    const LESSON_IDS = [
+      `u1-l1`, `u1-l2`,
+      `u2-l1`, `u2-l2`, `u2-l3`,
+      `u3-l1`, `u3-l2`, `u3-l3`,
+      `u6-l2`, `u6-l3`, `u6-l4`, `u6-l5`, `u6-l6`, `u6-l8`, `u6-l10`,
+      `u7-l1`, `u7-l2`, `u7-l3`
+    ];
+    const TOTAL_LESSONS = LESSON_IDS.length;
+    const TOTAL_QUIZZES = 15;
+
+    let appState = {
+      completedLessons: [],
+      quizAnswers: {},
+      labByte: 198,
+      labAscii: `Love`,
+      logicA: 1,
+      logicB: 1,
+      logicCin: 0
+    };
+
+    const U1_CLASSIFIER_ITEMS = [
+      { answer: `data`, explanation: `صحيح! درجات الامتحان التجريبي قبل تفسيرها هي حقائق وأرقام خام (بيانات Data).` },
+      { answer: `info`, explanation: `صحيح! نتائج الامتحان التجريبي تمنح معنى وقيمة للمتلقي لاتخاذ القرار (معلومات Information).` },
+      { answer: `know`, explanation: `صحيح! تحليل فرص القبول وتنظيمه لحل مشكلة الاختيار هو معرفة (Knowledge).` },
+      { answer: `info`, explanation: `صحيح! الرسم البياني لدرجة الحرارة ينظم القراءات ليعطي معنى مباشراً (معلومات).` },
+      { answer: `know`, explanation: `صحيح! تحليل درجات الحرارة عبر 20 عاماً يستخلص معرفة منظمة.` },
+      { answer: `media-rec`, explanation: `صحيح! قرص DVD ومحرك USB من وسائط التسجيل والحفظ.` },
+      { answer: `media-trans`, explanation: `صحيح! الراديو والإنترنت من وسائط النشر والإرسال.` },
+      { answer: `media-expr`, explanation: `صحيح! الصوت والفيديو من وسائط التعبير عن المحتوى.` }
+    ];
+
+    const ARCH_DETAILS = {
+      ctrl: {
+        title: `وحدة التحكم (Control Unit)`,
+        desc: `تُعد مع وحدة الحساب والمنطق قلب وحدة المعالجة المركزية (CPU)؛ حيث تقرأ التعليمات من الذاكرة الرئيسية وتصدر إشارات التحكم لتنسيق عمل بقية المكونات.`
+      },
+      alu: {
+        title: `وحدة الحساب والمنطق (ALU)`,
+        desc: `تتولى تنفيذ جميع العمليات الحسابية (الجمع، الطرح...) والعمليات المنطقية (AND, OR, NOT...) على البيانات القادمة من الذاكرة الرئيسية.`
+      },
+      mem: {
+        title: `الذاكرة الرئيسية (Main Memory)`,
+        desc: `تخزن البرامج والبيانات قيد التشغيل حالياً لتتبادلها مباشرة وبسرعة مع وحدة المعالجة المركزية (CPU).`
+      },
+      sec: {
+        title: `ذاكرة التخزين الثانوية (Secondary Storage)`,
+        desc: `تحفظ البيانات والملفات والبرامج بشكل دائم حتى بعد إيقاف التشغيل، ومن أمثلتها أقراص SSD ومشغلات USB.`
+      },
+      in: {
+        title: `وحدة الإدخال (Input Unit)`,
+        desc: `تستقبل البيانات والأوامر من المستخدم أو العالم الخارجي وترسلها إلى الذاكرة الرئيسية، مثل لوحة المفاتيح والفأرة.`
+      },
+      out: {
+        title: `وحدة الإخراج (Output Unit)`,
+        desc: `تعرض المعلومات والنتائج المعالجة للمستخدم، مثل الشاشة والطابعة.`
+      }
+    };
+
+    const ASCII_COLS = [0x2, 0x3, 0x4, 0x5, 0x6, 0x7];
+    const ASCII_TABLE_MAP = {
+      0x20: `SP`, 0x21: `!`, 0x22: `"`, 0x23: `#`, 0x24: `$`, 0x25: `%`, 0x26: `&`, 0x27: `'`,
+      0x28: `(`, 0x29: `)`, 0x2A: `*`, 0x2B: `+`, 0x2C: `,`, 0x2D: `-`, 0x2E: `.`, 0x2F: `/`,
+      0x5C: `￥`, 0x7F: `DEL`
+    };
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Safe fallback if storage fails silently
+        }
+      }
+    }
+
+    function updateProgressUI() {
+      const doneCount = appState.completedLessons.length;
+      const correctQuizzes = Object.values(appState.quizAnswers).filter(function (v) { return v && v.correct; }).length;
+      const totalItems = TOTAL_LESSONS + TOTAL_QUIZZES;
+      const achieved = doneCount + correctQuizzes;
+      const pct = Math.round((achieved / totalItems) * 100);
+
+      const kpiLessons = document.getElementById(`kpi-lessons`);
+      const kpiQuizzes = document.getElementById(`kpi-quizzes`);
+      const kpiPercent = document.getElementById(`kpi-percent`);
+      const bar = document.getElementById(`overall-progressbar`);
+      const fill = document.getElementById(`overall-progress-fill`);
+      const msg = document.getElementById(`progress-status-msg`);
+
+      if (kpiLessons) kpiLessons.textContent = `${doneCount} / ${TOTAL_LESSONS}`;
+      if (kpiQuizzes) kpiQuizzes.textContent = `${correctQuizzes} / ${TOTAL_QUIZZES}`;
+      if (kpiPercent) kpiPercent.textContent = `${pct}%`;
+      if (fill) fill.style.width = `${pct}%`;
+      if (bar) bar.setAttribute(`aria-valuenow`, String(pct));
+
+      if (msg) {
+        if (achieved === 0) {
+          msg.textContent = `ابدأ بمراجعة أي درس وعلّمه كمكتمل لحفظ تقدمك تلقائياً.`;
+        } else if (pct === 100) {
+          msg.textContent = `ممتاز! أنهيت جميع دروس مقرر الترم الأول وحللت كافة التدريبات بنجاح.`;
+        } else {
+          msg.textContent = `تقدم رائع: أكملت ${doneCount} دروس وأجبت بشكل صحيح على ${correctQuizzes} أسئلة.`;
+        }
+      }
+
+      LESSON_IDS.forEach(function (id) {
+        const isDone = appState.completedLessons.indexOf(id) !== -1;
+        const btn = document.getElementById(`btn-done-${id}`);
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, isDone ? `true` : `false`);
+          const span = btn.querySelector(`span`);
+          if (span) span.textContent = isDone ? `تمت المذاكرة` : `تحديد كمكتمل`;
+        }
+        const tocMark = document.getElementById(`toc-${id}`);
+        if (tocMark) tocMark.textContent = isDone ? `✓` : ``;
+      });
+    }
+
+    function toggleLessonDone(lessonId) {
+      const idx = appState.completedLessons.indexOf(lessonId);
+      if (idx === -1) {
+        appState.completedLessons.push(lessonId);
+      } else {
+        appState.completedLessons.splice(idx, 1);
+      }
+      updateProgressUI();
+      saveState();
+    }
+
+    function checkU1Classifier() {
+      const itemSel = document.getElementById(`u1-item-select`);
+      const catSel = document.getElementById(`u1-cat-select`);
+      const out = document.getElementById(`u1-classifier-result`);
+      if (!itemSel || !catSel || !out) return;
+
+      const idx = parseInt(itemSel.value, 10);
+      const entry = U1_CLASSIFIER_ITEMS[idx];
+      if (!entry) return;
+
+      const ok = catSel.value === entry.answer;
+      out.className = `quiz-feedback show ` + (ok ? `ok` : `bad`);
+      out.textContent = ok
+        ? entry.explanation
+        : `تحقق مرة أخرى: تذكّر الفرق بين الأرقام الخام (البيانات)، القيمة ذات المعنى (المعلومات)، والتحليل المنهجي (المعرفة)، وكذلك أنواع الوسائط الثلاثة.`;
+    }
+
+    const QUIZ_EXPLANATIONS = {
+      q1: [
+        `معلومات أولية؟ خطأ؛ لأنك لم تُجرِ المسح بنفسك مباشرة بل حصلت عليها عبر جهة أخرى.`,
+        `صحيح! كل معلومة نحصل عليها من طرف ثالث (مثل مواقع الويب أو تقارير جهات أخرى) هي معلومات ثانوية.`,
+        `لا تقتصر على كونها بيانات خام؛ المهم هنا تصنيف مصدرها كمعلومات ثانوية من طرف ثالث.`
+      ],
+      q2: [
+        `الاستمرارية تعني عدم زوال المعلومات بسهولة بعد نشرها، وليس نسخها.`,
+        `صحيح! قابلية التكرار (النسخ) تعني إمكانية نسخ المعلومات بكميات كبيرة دون فقدان للجودة.`,
+        `الانتشار يخص سرعة التوزيع الواسع، بينما الفعل الرئيسي هنا هو النسخ المطابق.`
+      ],
+      q3: [
+        `خطأ! حتى على لوحات الإعلانات مجهولة الهوية يجب تجنب التشهير والشائعات.`,
+        `خطأ! التقاط صورة لمشهور أو شخص في مكان عام ونشرها دون إذن ينتهك الخصوصية وحق الصورة.`,
+        `صحيح! يجب دائماً التحقق من أن المحتوى المنشور لا ينتهك خصوصية الآخرين ولا يسرب بياناتهم.`
+      ],
+      q4: [
+        `صحيح! هذه العبارة غير صحيحة، لأن حقوق المؤلف تنشأ تلقائياً بمجرد الإبداع ولا تتطلب تقديماً أو اعترافاً من مكتب براءات الاختراع.`,
+        `هذه عبارة صحيحة؛ فحقوق المؤلف تنشأ حتى لو كان المبدع قاصراً، والمطلوب تحديد العبارة الخاطئة.`,
+        `هذه عبارة صحيحة؛ مدة الحماية 50 عاماً بعد وفاة المبدع، والمطلوب تحديد العبارة غير الصحيحة.`
+      ],
+      q5: [
+        `خطأ؛ Opt-in يشترط الحصول على موافقة صريحة ومسبقة قبل البدء بالمعالجة.`,
+        `صحيح! نظام الاعتراض الصريح (Opt-out) يسمح بالمعالجة ما لم يعترض المستخدم أو يطلب إيقافها.`,
+        `خطأ؛ حق الصورة يختص بمنع التصوير أو استخدام المظهر دون إذن.`
+      ],
+      q6: [
+        `صحيح! براءة الاختراع مدتها 20 عاماً من تاريخ التقديم، والعلامة التجارية 10 سنوات قابلة للتجديد.`,
+        `خطأ؛ 50 عاماً بعد الوفاة هي مدة حقوق المؤلف وليس العلامة التجارية.`
+      ],
+      q7: [
+        `السرية تعني اقتصار الاطلاع على المصرح لهم فقط، مثل العمل في غرف مغلقة.`,
+        `صحيح! تتبع التعديلات يضمن عدم العبث بالبيانات أو تدميرها، وهو جوهر السلامة والتكامل.`,
+        `التوافر يعني إتاحة النظام عند الحاجة مثل توفير مصادر طاقة احتياطية.`
+      ],
+      q8: [
+        `صحيح! جدار الحماية يراقب حركة الشبكة عند نقاط الدخول لمنع التسلل والتسرب.`,
+        `مسجل لوحة المفاتيح هو برنامج خبيث يسرب الضغطات وليس أداة حماية.`,
+        `الاحتيال بنقرة واحدة هو نوع من الهجمات الاحتيالية وليس نظام حماية.`
+      ],
+      q9: [
+        `خطأ؛ لدينا 10 أرقام + 26 حرفاً صغيراً = 36 رمزاً متاحاً لكل خانة.`,
+        `صحيح! عدد الرموز 10 + 26 = 36، وفي 4 خانات يصبح العدد 36⁴.`,
+        `خطأ؛ الترتيب الصحيح هو (عدد الخيارات)^(طول الكلمة) أي 36⁴.`
+      ],
+      q10: [
+        `صحيح! نقسم من اليمين لأربع خانات: 1101 = D و 1011 = B، إذن الناتج DB(16).`,
+        `خطأ؛ 1101 تساوي 13 أي D وليس B.`,
+        `خطأ؛ 1011 تساوي 11 أي B وليس C.`
+      ],
+      q11: [
+        `تأكد من عد الحروف: H-a-p-p-y-B-i-r-t-h-d-a-y هي 13 حرفاً وليس 12.`,
+        `صحيح! الكلمة تتكون من 13 حرفاً إنجليزياً، وكل حرف في ASCII يشغل 1 بايت، فيكون الحجم 13 بايت (104 بت).`,
+        `26 بايت تكون فقط عند استخدام 2 بايت لكل حرف، بينما ASCII يستخدم 1 بايت للحرف.`
+      ],
+      q12: [
+        `هذه عبارة صحيحة؛ وحدة dpi تمثل كثافة البكسل، والمطلوب اختيار العبارة غير الصحيحة.`,
+        `صحيح! هذه هي العبارة غير الصحيحة؛ لأن الصورة تكون أكثر سلاسة كلما زادت قيم الدقة والتدرج وليس كلما صغرت.`,
+        `هذه عبارة صحيحة؛ يعتمد عدد التدرجات على عدد البتات المخصصة لكل بكسل.`
+      ],
+      q13: [
+        `برامج التطبيقات مثل معالجة النصوص وجداول البيانات تؤدي مهام للمستخدم ولا تدير العتاد مباشرة.`,
+        `صحيح! برامج تشغيل الأجهزة هي المسؤولة عن تنظيم الاتصال بين الأجهزة المتصلة والبرمجيات.`,
+        `وحدة المعالجة المركزية جزء من الأجهزة وليست برنامجاً.`
+      ],
+      q14: [
+        `صحيح! لأن 1 + 1 = 10(2)، فيكون المجموع S = 0 والترحيل C = 1.`,
+        `خطأ؛ S ينتج عن بوابة أو الحصرية (تساوي 0 عند تطابق 1 و 1) بينما C ينتج عن بوابة الضرب المنطقي (تساوي 1).`,
+        `خطأ؛ 1 + 1 في النظام الثنائي يعطي 10(2) وليس 11(2).`
+      ],
+      q15: [
+        `خطأ؛ 1 + 1 + 0 = 10(2) وبالتالي Cout = 1.`,
+        `صحيح! جمع 1 + 1 + 0 يعطي 10(2)، فيكون S = 0 و Cout = 1.`,
+        `خطأ؛ وجود 1 + 1 مع Cin = 0 لا ينتج 1 في خانة الجمع S.`
+      ]
+    };
+
+    function answerQuiz(qId, optIdx, isCorrect, btnEl) {
+      const fb = document.getElementById(`fb-${qId}`);
+      if (!btnEl || !fb) return;
+
+      const parent = btnEl.closest(`.quiz-options`);
+      if (parent) {
+        const siblings = parent.querySelectorAll(`.quiz-opt-btn`);
+        siblings.forEach(function (b) {
+          b.classList.remove(`is-correct`, `is-wrong`);
+        });
+      }
+      btnEl.classList.add(isCorrect ? `is-correct` : `is-wrong`);
+      fb.className = `quiz-feedback show ` + (isCorrect ? `ok` : `bad`);
+      const exp = (QUIZ_EXPLANATIONS[qId] && QUIZ_EXPLANATIONS[qId][optIdx]) || ``;
+      fb.textContent = exp;
+
+      appState.quizAnswers[qId] = { optIdx: optIdx, correct: isCorrect };
+      updateProgressUI();
+      saveState();
+    }
+
+    function restoreQuizUI() {
+      Object.keys(appState.quizAnswers).forEach(function (qId) {
+        const saved = appState.quizAnswers[qId];
+        if (!saved) return;
+        const fb = document.getElementById(`fb-${qId}`);
+        if (!fb) return;
+        const qBlock = fb.closest(`.quiz-q`);
+        if (!qBlock) return;
+        const btns = qBlock.querySelectorAll(`.quiz-opt-btn`);
+        const target = btns[saved.optIdx];
+        if (target) {
+          target.classList.add(saved.correct ? `is-correct` : `is-wrong`);
+          fb.className = `quiz-feedback show ` + (saved.correct ? `ok` : `bad`);
+          fb.textContent = saved.correct ? `تمت الإجابة بشكل صحيح سابقاً.` : `تم اختيار هذه الإجابة سابقاً — يمكنك إعادة المحاولة.`;
+        }
+      });
+    }
+
+    function setPasswordPreset(charsetSize, len) {
+      const cs = document.getElementById(`pwd-charset`);
+      const ln = document.getElementById(`pwd-length`);
+      if (cs) cs.value = String(charsetSize);
+      if (ln) ln.value = String(len);
+      updatePasswordComb();
+    }
+
+    function updatePasswordComb() {
+      const cs = document.getElementById(`pwd-charset`);
+      const ln = document.getElementById(`pwd-length`);
+      const fOut = document.getElementById(`pwd-formula`);
+      const tOut = document.getElementById(`pwd-total`);
+      if (!cs || !ln || !fOut || !tOut) return;
+
+      const a = Math.max(1, parseInt(cs.value, 10) || 36);
+      let n = parseInt(ln.value, 10);
+      if (isNaN(n) || n < 1) n = 1;
+      if (n > 12) n = 12;
+
+      const supMap = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹' };
+      const supStr = String(n).split(``).map(function (ch) { return supMap[ch] || ch; }).join(``);
+      fOut.textContent = `${a}${supStr}`;
+      const total = Math.pow(a, n);
+      tOut.textContent = Number.isSafeInteger(total) ? total.toLocaleString(`en-US`) : total.toExponential(3);
+    }
+
+    function renderByteUI(val) {
+      const clamped = Math.max(0, Math.min(255, val | 0));
+      appState.labByte = clamped;
+
+      const binStr = clamped.toString(2).padStart(8, `0`);
+      const hiNib = binStr.slice(0, 4);
+      const loNib = binStr.slice(4, 8);
+      const hexStr = clamped.toString(16).toUpperCase().padStart(2, `0`);
+
+      for (let b = 0; b < 8; b++) {
+        const bitVal = (clamped >> b) & 1;
+        const digitEl = document.getElementById(`bit-d-${b}`);
+        const btnEl = document.querySelector(`.bit-btn[data-bit="${b}"]`);
+        if (digitEl) digitEl.textContent = String(bitVal);
+        if (btnEl) btnEl.setAttribute(`aria-pressed`, bitVal === 1 ? `true` : `false`);
+      }
+
+      const decEl = document.getElementById(`conv-dec`);
+      const hexEl = document.getElementById(`conv-hex`);
+      const splitEl = document.getElementById(`conv-bin-split`);
+      const nibEl = document.getElementById(`conv-nibbles`);
+      const sumEl = document.getElementById(`conv-sum-detail`);
+
+      if (decEl && document.activeElement !== decEl) decEl.value = String(clamped);
+      if (hexEl && document.activeElement !== hexEl) hexEl.value = hexStr;
+      if (splitEl) splitEl.textContent = `${hiNib} ${loNib}`;
+      if (nibEl) nibEl.textContent = `${hexStr[0]} (${hiNib}) | ${hexStr[1]} (${loNib})`;
+
+      const weights = [128, 64, 32, 16, 8, 4, 2, 1];
+      const activeTerms = [];
+      for (let i = 0; i < 8; i++) {
+        if (binStr[i] === `1`) activeTerms.push(weights[i]);
+      }
+      if (sumEl) {
+        sumEl.textContent = activeTerms.length > 0 ? `${activeTerms.join(` + `)} = ${clamped}` : `0 = 0`;
+      }
+    }
+
+    function toggleBit(bitPos) {
+      const next = appState.labByte ^ (1 << bitPos);
+      renderByteUI(next);
+      saveState();
+    }
+
+    function setByteValue(v) {
+      const decEl = document.getElementById(`conv-dec`);
+      const hexEl = document.getElementById(`conv-hex`);
+      if (decEl) decEl.value = String(v);
+      if (hexEl) hexEl.value = v.toString(16).toUpperCase().padStart(2, `0`);
+      renderByteUI(v);
+      saveState();
+    }
+
+    function updateFromDec(raw) {
+      const n = parseInt(raw, 10);
+      if (isNaN(n)) return;
+      renderByteUI(n);
+      const hexEl = document.getElementById(`conv-hex`);
+      if (hexEl) hexEl.value = appState.labByte.toString(16).toUpperCase().padStart(2, `0`);
+      saveState();
+    }
+
+    function updateFromHex(raw) {
+      const clean = String(raw).trim().toUpperCase().replace(/[^0-9A-F]/g, ``);
+      if (!clean) return;
+      const n = parseInt(clean, 16);
+      if (isNaN(n)) return;
+      renderByteUI(n);
+      const decEl = document.getElementById(`conv-dec`);
+      if (decEl) decEl.value = String(appState.labByte);
+      saveState();
+    }
+
+    function buildAsciiRefTable() {
+      const tbody = document.getElementById(`ascii-ref-tbody`);
+      if (!tbody) return;
+      let html = ``;
+      for (let row = 0; row < 16; row++) {
+        const rowBin = row.toString(2).padStart(4, `0`);
+        const rowHex = row.toString(16).toUpperCase();
+        html += `<tr><td class="mono-cell">${rowBin} (${rowHex})</td>`;
+        for (let c = 0; c < ASCII_COLS.length; c++) {
+          const code = (ASCII_COLS[c] << 4) | row;
+          const ch = ASCII_TABLE_MAP[code] || String.fromCharCode(code);
+          html += `<td class="mono-cell">${ch}</td>`;
+        }
+        html += `</tr>`;
+      }
+      tbody.innerHTML = html;
+    }
+
+    function setAsciiPreset(str) {
+      const inp = document.getElementById(`ascii-input`);
+      if (inp) inp.value = str;
+      updateAsciiLab(str);
+    }
+
+    function updateAsciiLab(str) {
+      const clean = String(str || ``).replace(/[^\x20-\x7E]/g, ``);
+      appState.labAscii = clean;
+      const sizeOut = document.getElementById(`ascii-size-out`);
+      const hexOut = document.getElementById(`ascii-hex-out`);
+      const tokensOut = document.getElementById(`ascii-tokens-out`);
+      if (!sizeOut || !hexOut || !tokensOut) return;
+
+      const byteCount = clean.length;
+      sizeOut.textContent = `${byteCount} Byte${byteCount === 1 ? `` : `s`} (${byteCount * 8} bits)`;
+
+      const hexList = [];
+      let tokensHtml = ``;
+      for (let i = 0; i < clean.length; i++) {
+        const code = clean.charCodeAt(i);
+        const h = code.toString(16).toUpperCase().padStart(2, `0`);
+        const b = code.toString(2).padStart(8, `0`);
+        const disp = clean[i] === ` ` ? `SP` : clean[i];
+        hexList.push(h);
+        tokensHtml += `<div class="ascii-token"><span class="ascii-char">${disp}</span><span class="ascii-hex">${h}(16)</span><span class="ascii-bin">${b}</span></div>`;
+      }
+      hexOut.textContent = hexList.length ? hexList.join(` `) : `—`;
+      tokensOut.innerHTML = tokensHtml;
+      saveState();
+    }
+
+    function updateBinaryMath() {
+      const aEl = document.getElementById(`bin-op-a`);
+      const bEl = document.getElementById(`bin-op-b`);
+      const opEl = document.getElementById(`bin-op-type`);
+      const abOut = document.getElementById(`bin-ab-repr`);
+      const stepOut = document.getElementById(`bin-step-repr`);
+      const resOut = document.getElementById(`bin-result-repr`);
+      if (!aEl || !bEl || !opEl || !abOut || !stepOut || !resOut) return;
+
+      const a = Math.max(0, Math.min(15, parseInt(aEl.value, 10) || 0));
+      const b = Math.max(0, Math.min(15, parseInt(bEl.value, 10) || 0));
+      const binA = a.toString(2).padStart(4, `0`);
+      const binB = b.toString(2).padStart(4, `0`);
+      abOut.textContent = `A = ${binA} | B = ${binB}`;
+
+      if (opEl.value === `add`) {
+        const sum = a + b;
+        const binSum = sum.toString(2).padStart(4, `0`);
+        const carries = [0, 0, 0, 0];
+        let c = 0;
+        for (let i = 3; i >= 0; i--) {
+          const bitSum = parseInt(binA[i], 10) + parseInt(binB[i], 10) + c;
+          c = bitSum >= 2 ? 1 : 0;
+          carries[i] = c;
+        }
+        stepOut.textContent = `Carries (L→R): ${carries.join(` `)}`;
+        resOut.textContent = `${binSum}(2) = ${sum}`;
+      } else {
+        const onesComp = binB.split(``).map(function (bit) { return bit === `1` ? `0` : `1`; }).join(``);
+        const twosCompVal = (parseInt(onesComp, 2) + 1) & 0xF;
+        const twosCompBin = twosCompVal.toString(2).padStart(4, `0`);
+        const rawSum = a + twosCompVal;
+        const final4 = rawSum & 0xF;
+        const diff = a - b;
+        stepOut.textContent = `1's(${onesComp}) → 2's(${twosCompBin})`;
+        if (diff >= 0) {
+          resOut.textContent = `${final4.toString(2).padStart(4, `0`)}(2) = +${diff} (إهمال الحمل الزائد)`;
+        } else {
+          resOut.textContent = `${final4.toString(2).padStart(4, `0`)}(2) = ${diff} (في نظام المتمم الثنائي)`;
+        }
+      }
+    }
+
+    function setImagePreset() {
+      const w = document.getElementById(`img-w`);
+      const h = document.getElementById(`img-h`);
+      const bpp = document.getElementById(`img-bpp`);
+      if (w) w.value = `1280`;
+      if (h) h.value = `720`;
+      if (bpp) bpp.value = `24`;
+      updateImageSize();
+    }
+
+    function updateImageSize() {
+      const wEl = document.getElementById(`img-w`);
+      const hEl = document.getElementById(`img-h`);
+      const bppEl = document.getElementById(`img-bpp`);
+      const pxOut = document.getElementById(`img-pixels`);
+      const bOut = document.getElementById(`img-bytes`);
+      const mbOut = document.getElementById(`img-mb`);
+      if (!wEl || !hEl || !bppEl || !pxOut || !bOut || !mbOut) return;
+
+      const w = Math.max(1, parseInt(wEl.value, 10) || 1);
+      const h = Math.max(1, parseInt(hEl.value, 10) || 1);
+      const bpp = parseInt(bppEl.value, 10) || 24;
+      const pixels = w * h;
+      const bytes = (pixels * bpp) / 8;
+      const mb = bytes / 1000000;
+
+      pxOut.textContent = `${pixels.toLocaleString(`en-US`)} px`;
+      bOut.textContent = `${bytes.toLocaleString(`en-US`)} B`;
+      mbOut.textContent = `${mb.toFixed(2)} MB`;
+    }
+
+    function selectArchNode(key) {
+      const info = ARCH_DETAILS[key];
+      const box = document.getElementById(`arch-detail-box`);
+      if (!info || !box) return;
+
+      const nodes = document.querySelectorAll(`.arch-node`);
+      nodes.forEach(function (n) { n.classList.remove(`is-active`); });
+      const activeNode = document.getElementById(`node-${key}`);
+      if (activeNode) activeNode.classList.add(`is-active`);
+
+      box.innerHTML = `<h4>${info.title}</h4><p>${info.desc}</p>`;
+    }
+
+    function evalGate(gate, a, b) {
+      if (gate === `AND`) return a & b;
+      if (gate === `OR`) return a | b;
+      if (gate === `XOR`) return a ^ b;
+      if (gate === `NAND`) return (a & b) ? 0 : 1;
+      if (gate === `NOR`) return (a | b) ? 0 : 1;
+      if (gate === `NOT`) return a ? 0 : 1;
+      return 0;
+    }
+
+    function setAdderPreset(a, b, cin) {
+      appState.logicA = a;
+      appState.logicB = b;
+      appState.logicCin = cin;
+      updateLogicLab();
+      saveState();
+    }
+
+    function toggleLogicInput(which) {
+      if (which === `A`) appState.logicA = appState.logicA ? 0 : 1;
+      if (which === `B`) appState.logicB = appState.logicB ? 0 : 1;
+      if (which === `Cin`) appState.logicCin = appState.logicCin ? 0 : 1;
+      updateLogicLab();
+      saveState();
+    }
+
+    function updateLogicLab() {
+      const gateSel = document.getElementById(`gate-select`);
+      const btnA = document.getElementById(`btn-in-a`);
+      const btnB = document.getElementById(`btn-in-b`);
+      const btnCin = document.getElementById(`btn-in-cin`);
+      const gateNameLbl = document.getElementById(`gate-name-lbl`);
+      const gateOutVal = document.getElementById(`gate-out-val`);
+      const ha1Out = document.getElementById(`ha1-out-val`);
+      const faOut = document.getElementById(`fa-out-val`);
+      const tbody = document.getElementById(`gate-truth-tbody`);
+      if (!gateSel || !btnA || !btnB || !btnCin || !gateNameLbl || !gateOutVal || !ha1Out || !faOut || !tbody) return;
+
+      const gate = gateSel.value;
+      const a = appState.logicA;
+      const b = appState.logicB;
+      const cin = appState.logicCin;
+
+      btnA.textContent = `A = ${a}`;
+      btnB.textContent = `B = ${b}`;
+      btnCin.textContent = `Cin = ${cin}`;
+
+      gateNameLbl.textContent = gate;
+      gateOutVal.textContent = String(evalGate(gate, a, b));
+
+      // Half Adder 1 (A + B)
+      const s1 = a ^ b;
+      const c1 = a & b;
+      ha1Out.textContent = `S₁ = ${s1} | C₁ = ${c1}`;
+
+      // Half Adder 2 (S1 + Cin) + OR(C1, C2) -> Full Adder
+      const sFinal = s1 ^ cin;
+      const c2 = s1 & cin;
+      const cout = c1 | c2;
+      faOut.textContent = `S = ${sFinal} | Cout = ${cout}`;
+
+      const rows = gate === `NOT`
+        ? [[0, `—`], [1, `—`]]
+        : [[0, 0], [0, 1], [1, 0], [1, 1]];
+
+      let html = ``;
+      rows.forEach(function (r) {
+        const ra = r[0];
+        const rb = r[1];
+        const res = evalGate(gate, ra, rb === `—` ? 0 : rb);
+        const isCurrent = (ra === a) && (gate === `NOT` || rb === b);
+        const styleAttr = isCurrent ? ` style="background:var(--gold-tag-bg);font-weight:700;"` : ``;
+        html += `<tr${styleAttr}><td class="mono-cell">${ra}</td><td class="mono-cell">${rb}</td><td class="mono-cell">${res}</td></tr>`;
+      });
+      tbody.innerHTML = html;
+    }
+
+    function exportProgressCsv() {
+      const lines = [`"Lesson ID","Completed"`];
+      LESSON_IDS.forEach(function (id) {
+        const done = appState.completedLessons.indexOf(id) !== -1 ? `Yes` : `No`;
+        lines.push(`"${id}","${done}"`);
+      });
+      const csv = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `ict_term1_progress.csv`
+        });
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `انقر مرة أخرى للتأكيد`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" style="width:16px;height:16px;" aria-hidden="true"></i> إعادة تعيين التقدم`;
+      if (window.lucide) window.lucide.createIcons();
+
+      appState.completedLessons = [];
+      appState.quizAnswers = {};
+      document.querySelectorAll(`.quiz-opt-btn`).forEach(function (b) {
+        b.classList.remove(`is-correct`, `is-wrong`);
+      });
+      document.querySelectorAll(`.quiz-feedback`).forEach(function (f) {
+        f.className = `quiz-feedback`;
+        f.textContent = ``;
+      });
+      updateProgressUI();
+      saveState();
+    }
+
+    async function initApp() {
+      buildAsciiRefTable();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.completedLessons)) appState.completedLessons = saved.completedLessons;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.labByte === `number`) appState.labByte = saved.labByte;
+            if (typeof saved.labAscii === `string`) appState.labAscii = saved.labAscii;
+            if (typeof saved.logicA === `number`) appState.logicA = saved.logicA;
+            if (typeof saved.logicB === `number`) appState.logicB = saved.logicB;
+            if (typeof saved.logicCin === `number`) appState.logicCin = saved.logicCin;
+          }
+        } catch (err) {
+          // Proceed with defaults
+        }
+      }
+
+      const asciiInp = document.getElementById(`ascii-input`);
+      if (asciiInp) asciiInp.value = appState.labAscii;
+
+      updateProgressUI();
+      restoreQuizUI();
+      updatePasswordComb();
+      renderByteUI(appState.labByte);
+      updateAsciiLab(appState.labAscii);
+      updateBinaryMath();
+      updateImageSize();
+      updateLogicLab();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
