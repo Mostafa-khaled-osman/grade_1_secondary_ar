@@ -963,6 +963,62 @@
         scroll-behavior: auto !important;
       }
     }
+    /* Creator credit footer */
+    .site-footer {
+      margin-top: var(--space-2xl);
+      background: var(--primary);
+      color: var(--on-primary);
+      border-top: 4px solid var(--primary-container);
+    }
+    .site-footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .site-footer-credit {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 1rem;
+    }
+    .site-footer-name {
+      color: var(--primary-container);
+      font-weight: 700;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .site-footer-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid rgba(250, 249, 245, 0.35);
+      border-radius: var(--rounded);
+      color: var(--on-primary);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      direction: ltr;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .site-footer-phone:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .site-footer-copy {
+      width: 100%;
+      text-align: center;
+      font-size: var(--label-size);
+      color: rgba(250, 249, 245, 0.65);
+      border-top: 1px solid rgba(250, 249, 245, 0.15);
+      padding-top: var(--space-sm);
+    }
   </style>
 </head>
 <body>
@@ -2433,6 +2489,20 @@
       </footer>
     </main>
   </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-credit">
+        <span>تم التصميم والتطوير بواسطة</span>
+        <span class="site-footer-name">Eng.mostafa khaled</span>
+      </div>
+      <a class="site-footer-phone" href="tel:01559701153" aria-label="اتصل على 01559701153">
+        <i data-lucide="phone" style="width:18px;height:18px"></i>
+        <span>01559701153</span>
+      </a>
+      <div class="site-footer-copy">© 2027 Eng.mostafa khaled — جميع الحقوق محفوظة</div>
+    </div>
+  </footer>
 
   <api-shim></api-shim>
   <script>
